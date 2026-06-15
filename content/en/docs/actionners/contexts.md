@@ -73,14 +73,14 @@ The exposed env vars concerning `Falco` are exported as environment variables:
 ### Falco Talon
 
 The exposed env vars concerning `Falco` are:
-- `FALCO-TALON_RULE`: the name of the Falco Talon rule that matches
-- `FALCO-TALON_RULE_CONTINUE`: if the Falco Talon rule allows to continue or not
-- `FALCO-TALON_RULE_DRYRUN`: if the Falco Talon rule dry runs or not
-- `FALCO-TALON_RULE_ACTION`: the name of the action triggered by the Falco Rule
-- `FALCO-TALON_RULE_ACTION_CONTINUE`: if the action triggered by the Falco Rule allows to continue or not
-- `FALCO-TALON_RULE_ACTION_IGNORE_ERRORS`: if the action triggered by the Falco Rule ignores the errors or not
-- `FALCO-TALON_RULE_ACTION_PARAMETERS`: a json payload with parameters of the action triggered by the Falco Rule
-- `FALCO-TALON_RULE_ACTIONNER`: the actionner used by the action triggered by the Falco Rule
+- `FALCO_TALON_RULE`: the name of the Falco Talon rule that matches
+- `FALCO_TALON_RULE_CONTINUE`: if the Falco Talon rule allows to continue or not
+- `FALCO_TALON_RULE_DRYRUN`: if the Falco Talon rule dry runs or not
+- `FALCO_TALON_RULE_ACTION`: the name of the action triggered by the Falco Rule
+- `FALCO_TALON_RULE_ACTION_CONTINUE`: if the action triggered by the Falco Rule allows to continue or not
+- `FALCO_TALON_RULE_ACTION_IGNORE_ERRORS`: if the action triggered by the Falco Rule ignores the errors or not
+- `FALCO_TALON_RULE_ACTION_PARAMETERS`: a json payload with parameters of the action triggered by the Falco Rule
+- `FALCO_TALON_RULE_ACTIONNER`: the actionner used by the action triggered by the Falco Rule
 
 Moreover, some `actionners` allow also to specify extra sources of information. 
 
