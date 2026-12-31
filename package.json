@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Falco Talon, a tailor-made response engine for Falco",
   "repository": "github:falcosecurity/falco-talon",
-  "homepage": "https://docs.falco-talon.org",
+  "homepage": "https://falco-talon.github.io",
   "author": "The Falco authors",
   "license": "Apache-2.0",
   "bugs": "https://github.com/falco-talon/falco-talon.github.io/issues",
