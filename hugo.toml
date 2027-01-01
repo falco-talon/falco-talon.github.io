@@ -61,6 +61,8 @@ description = "A tailor-made Response Engine for Falco"
   [markup.highlight]
     # See a complete list of available styles at https://xyproto.github.io/splash/docs/all.html
     style = "tango"
+    # Required for dark-mode support of code blocks
+    noClasses = false
     # Uncomment if you want your chosen highlight style used for code blocks without a specified language
     # guessSyntax = "true"
 
@@ -111,8 +113,10 @@ gcs_engine_id = ""
 # Enable Lunr.js offline search
 offlineSearch = false
 
-# Enable syntax highlighting and copy buttons on code blocks with Prism
-prism_syntax_highlighting = true
+# Prism ships a light-only stylesheet: use Hugo's Chroma highlighter instead,
+# which Docsy styles for both light and dark mode. Copy buttons come from the
+# theme's click-to-copy plugin.
+prism_syntax_highlighting = false
 
 # User interface configuration
 [params.ui]
@@ -122,6 +126,8 @@ breadcrumb_disable = false
 footer_about_enable = false
 # Set to false if you don't want to display a logo (/assets/icons/logo.svg) in the top navbar
 navbar_logo = true
+# Show the light/dark mode selector in the top navbar.
+showLightDarkModeMenu = true
 # Set to true if you don't want the top navbar to be translucent when over a `block/cover`, like on the homepage.
 navbar_translucent_over_cover_disable = false
 # Enable to show the side bar menu in its compact state.
