@@ -1,0 +1,12 @@
+<link rel="stylesheet" crossorigin href="/assets/css/index-C1z1vz3D.css">
+{{/* The bundled DocSearch stylesheet keys its dark theme off `data-theme`,
+  while Docsy sets `data-bs-theme`: mirror the latter onto the former. */}}
+<script>
+  (function () {
+    const root = document.documentElement;
+    const sync = () =>
+      root.setAttribute('data-theme', root.getAttribute('data-bs-theme') || 'light');
+    sync();
+    new MutationObserver(sync).observe(root, { attributeFilter: ['data-bs-theme'] });
+  })();
+</script>

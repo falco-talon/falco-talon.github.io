@@ -1,0 +1,16 @@
+@use 'sass:meta';
+
+// Docsy v0.19.0 ships Chroma palettes in td/chroma, but the file that loads
+// them (td/_code-dark.scss) is not imported by td/_main.scss, so highlighted
+// code ends up with no token colors at all. Wire the palettes up here.
+[data-bs-theme='light'] {
+  @include meta.load-css('td/chroma/light');
+}
+
+[data-bs-theme='dark'] {
+  @include meta.load-css('td/chroma/dark');
+
+  .chroma {
+    background-color: var(--td-pre-bg);
+  }
+}
