@@ -32,26 +32,20 @@ taxonomyCloudTitle = []
 taxonomyPageHeader = []
 
 
-# Highlighting config
-pygmentsCodeFences = true
-pygmentsUseClasses = false
-# Use the new Chroma Go highlighter in Hugo.
-pygmentsUseClassic = false
-#pygmentsOptions = "linenos=table"
-# See https://help.farbox.com/pygments.html
-pygmentsStyle = "tango"
-
 # Image processing configuration.
 [imaging]
 resampleFilter = "CatmullRom"
-quality = 75
 anchor = "smart"
+[imaging.jpeg]
+quality = 75
+[imaging.webp]
+quality = 75
 
 # Language configuration
 
 [languages]
 [languages.en]
-languageName ="English"
+label = "English"
 # Weight used for sorting.
 weight = 1
 [languages.en.params]
@@ -106,9 +100,6 @@ url_latest_version = "https://falco-talon.github.io"
 github_repo = "https://github.com/falco-talon/falco-talon.github.io"
 # An optional link to a related project repo. For example, the sibling repository where your product code lives.
 github_project_repo = "https://github.com/falcosecurity/falco-talon"
-
-# Specify a value here if your content directory is not in your repo's root directory
-github_subdir = "docs-website"
 
 # Uncomment this if your GitHub repo does not have "main" as the default branch,
 # or specify a new value if you want to reference another branch in your GitHub links
@@ -175,7 +166,7 @@ enable = false
   # workspace = "docsy.work"
   [module.hugoVersion]
     extended = true
-    min = "0.110.0"
+    min = "0.173.1"
   [[module.imports]]
-    path = "github.com/google/docsy"
+    path = "github.com/docsy/docsy/theme"
     disable = false

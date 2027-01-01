@@ -1,5 +1,7 @@
-module github.com/google/docsy-example
+module github.com/falco-talon/falco-talon.github.io
 
 go 1.12
 
-require github.com/google/docsy v0.8.0 // indirect
+require (
+	github.com/docsy/docsy/theme v0.19.0 // indirect
+)

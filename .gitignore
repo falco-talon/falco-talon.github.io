@@ -1,4 +1,7 @@
 public/
-public/**
 node_modules/
 resources/_gen/
+.hugo_build.lock
+
+# Local editor and agent settings
+.claude/
