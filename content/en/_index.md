@@ -13,7 +13,11 @@ description: The no-code response engine for Falco. Turn a runtime detection int
   GitHub <i class="fab fa-github ms-2"></i>
 </a>
 
-<p class="mt-4">An incubating project of the Falco ecosystem</p>
+<p class="td-falco-badge mt-5 mb-0">
+  <span>Built for</span>
+  <img src="/images/brand/falco-teal-logo.svg" alt="Falco" width="132" height="70">
+</p>
+<p class="small mt-2">An incubating project of the Falco ecosystem</p>
 
 {{< blocks/link-down color="info" >}}
 {{< /blocks/cover >}}
@@ -131,6 +135,24 @@ Receive events straight from Falco, or through Falcosidekick if you already fan 
 {{% blocks/feature icon="fas fa-crosshairs" title="Respond precisely" %}}
 Match on the rule name, the priority, the source, the tags or the output fields, so a single Falco rule can get a different response per namespace or workload.
 {{% /blocks/feature %}}
+
+{{% /blocks/section %}}
+
+{{% blocks/section color="white" %}}
+
+<div class="col-12 col-lg-10 mx-auto text-center">
+
+<img class="td-falco-mark mb-4" src="/images/brand/falco-teal-logo.svg" alt="Falco" width="260" height="138">
+
+## It starts with Falco
+
+[Falco](https://falco.org) is the CNCF graduated project for **cloud native runtime security**. It watches syscalls and the Kubernetes audit log, and fires an event when something looks wrong: a shell in a container, an unexpected outbound connection, a service account created out of nowhere.
+
+Falco answers *what happened*. Falco Talon answers *what now*, with the event, its priority, its tags and its output fields as the material to decide.
+
+If you do not run Falco yet, start there: the [Falco documentation](https://falco.org/docs/) gets you detecting in a few minutes, and Falco Talon plugs in afterwards, [directly or through Falcosidekick](/docs/installation_usage/falcosidekick/).
+
+</div>
 
 {{% /blocks/section %}}
 

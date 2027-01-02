@@ -35,6 +35,8 @@ Falco Talon was created by [Thomas Labarussias](https://github.com/Issif) and is
 
 The project is licensed under the [Apache 2.0](https://github.com/falcosecurity/falco-talon/blob/main/LICENSE) licence.
 
+The Falco logo used on this site comes from the [Falco brand assets](https://github.com/falcosecurity/falco/tree/master/brand) and is Apache 2.0 licensed. Falco and its brand are governed by the [Cloud Native Computing Foundation](https://www.linuxfoundation.org/legal/trademark-usage).
+
 ## Taking part
 
 Issues, pull requests and questions are all welcome, see the [contribution guidelines](/docs/contribution-guidelines/). The fastest way to reach the maintainers is the `#falco` channel on the [Kubernetes Slack](https://kubernetes.slack.com/messages/falco).

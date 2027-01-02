@@ -1,120 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Abstract representation of a Kubernetes cluster where a detected threat triggers an automated response">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Abstract composition: a detection flaring up on a cluster mesh, and the response sweeping across it under the Falco wing motif">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1220"/>
-      <stop offset="45%" stop-color="#101c33"/>
-      <stop offset="100%" stop-color="#07101d"/>
+    <linearGradient id="night" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0%" stop-color="#05141b"/>
+      <stop offset="45%" stop-color="#082430"/>
+      <stop offset="100%" stop-color="#040f18"/>
     </linearGradient>
-    <radialGradient id="glowTalon" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.42"/>
-      <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+
+    <radialGradient id="tealGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00aec7" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#00aec7" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#00aec7" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowThreat" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.42"/>
-      <stop offset="65%" stop-color="#ef4444" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+
+    <radialGradient id="emberGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5c39" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#ff5c39" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ff5c39" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.9"/>
+
+    <radialGradient id="vignette" cx="50%" cy="44%" r="56%">
+      <stop offset="0%" stop-color="#04101a" stop-opacity="0.84"/>
+      <stop offset="58%" stop-color="#04101a" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#04101a" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff5c39" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#ff5c39" stop-opacity="0.85"/>
+      <stop offset="40%" stop-color="#ff9e1b" stop-opacity="0.8"/>
+      <stop offset="78%" stop-color="#00aec7" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7fe3ef" stop-opacity="0.2"/>
     </linearGradient>
-    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#070e1a" stop-opacity="0.55"/>
-      <stop offset="70%" stop-color="#070e1a" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#070e1a" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
-      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1"/>
+
+    <linearGradient id="wingFar" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00aec7" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#00aec7" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="wingNear" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00aec7" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#2fc6da" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#9fecf5" stop-opacity="0.78"/>
+    </linearGradient>
+
+    <pattern id="mesh" width="128" height="111" patternUnits="userSpaceOnUse">
+      <path d="M64 0 L128 37 L128 74 L64 111 L0 74 L0 37 Z" fill="none" stroke="#00aec7" stroke-opacity="0.05" stroke-width="1"/>
     </pattern>
+
+    <!-- The Falco mark: three swept strokes -->
+    <g id="wing">
+      <path d="M0 104 L104 0"/>
+      <path d="M26 120 L142 4"/>
+      <path d="M56 132 L132 56"/>
+    </g>
   </defs>
 
-  <rect width="1920" height="1080" fill="url(#sky)"/>
-  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <rect width="1920" height="1080" fill="url(#night)"/>
+  <rect width="1920" height="1080" fill="url(#mesh)"/>
 
-  <!-- Ambient glows, kept away from the centre where the title sits -->
-  <circle cx="420" cy="800" r="300" fill="url(#glowThreat)"/>
-  <circle cx="1120" cy="790" r="380" fill="url(#glowTalon)"/>
+  <circle cx="1420" cy="700" r="520" fill="url(#tealGlow)"/>
+  <circle cx="330" cy="790" r="330" fill="url(#emberGlow)"/>
 
-  <!-- Quiet pods scattered in the upper half -->
-  <g fill="#16213a" stroke="#2b3c5c" stroke-width="1.5" opacity="0.75">
-    <rect x="150" y="190" width="54" height="54" rx="12"/>
-    <rect x="286" y="126" width="54" height="54" rx="12"/>
-    <rect x="262" y="318" width="54" height="54" rx="12"/>
-    <rect x="1590" y="150" width="54" height="54" rx="12"/>
-    <rect x="1704" y="262" width="54" height="54" rx="12"/>
-    <rect x="1468" y="246" width="54" height="54" rx="12"/>
-    <rect x="96" y="470" width="54" height="54" rx="12"/>
-    <rect x="1790" y="452" width="54" height="54" rx="12"/>
-  </g>
-  <g stroke="#38bdf8" stroke-opacity="0.12" stroke-width="1.5" fill="none">
-    <path d="M177 190 L313 180"/>
-    <path d="M289 318 L177 244"/>
-    <path d="M1617 204 L1731 262"/>
-    <path d="M1495 246 L1617 177"/>
+  <!-- Wings: one large sweep anchored to the right edge, two echoes -->
+  <g fill="none" stroke-linecap="round">
+    <g transform="translate(1180 470) scale(4.6)" stroke="url(#wingNear)" stroke-width="11">
+      <use href="#wing"/>
+    </g>
+    <g transform="translate(1530 250) scale(2.3)" stroke="url(#wingFar)" stroke-width="10">
+      <use href="#wing"/>
+    </g>
+    <g transform="translate(820 840) scale(1.5)" stroke="url(#wingFar)" stroke-width="9">
+      <use href="#wing"/>
+    </g>
   </g>
 
-  <!-- ===== Lower band: the story ===== -->
-  <g transform="translate(0 86)" opacity="0.92">
-
-
-  <!-- 1. The offending pod -->
-  <g transform="translate(420 800)">
-    <circle r="86" fill="none" stroke="#ef4444" stroke-opacity="0.3" stroke-width="2"/>
-    <circle r="128" fill="none" stroke="#ef4444" stroke-opacity="0.16" stroke-width="2"/>
-    <rect x="-38" y="-38" width="76" height="76" rx="16" fill="#3f1d1d" stroke="#f87171" stroke-width="3"/>
-    <path d="M0 -18 L0 8 M0 18 L0 20" stroke="#fecaca" stroke-width="6" stroke-linecap="round"/>
+  <!-- Cluster mesh spread across the frame -->
+  <g stroke="#00aec7" stroke-opacity="0.18" stroke-width="1.1" fill="none">
+    <path d="M150 250 L318 192 L470 266 L352 352 Z"/>
+    <path d="M318 192 L286 86"/>
+    <path d="M470 266 L628 220"/>
+    <path d="M352 352 L330 520"/>
+    <path d="M628 220 L742 300"/>
+    <path d="M1508 880 L1664 836 L1800 912 L1656 988 Z"/>
+    <path d="M1664 836 L1712 744"/>
+    <path d="M1508 880 L1378 840"/>
+    <path d="M1800 912 L1884 834"/>
+    <path d="M180 930 L336 986"/>
+    <path d="M336 986 L470 938"/>
+  </g>
+  <g fill="#7fe3ef" fill-opacity="0.4">
+    <circle cx="150" cy="250" r="3.5"/><circle cx="318" cy="192" r="3.5"/>
+    <circle cx="470" cy="266" r="3.5"/><circle cx="352" cy="352" r="3.5"/>
+    <circle cx="286" cy="86" r="2.5"/><circle cx="628" cy="220" r="3"/>
+    <circle cx="330" cy="520" r="2.5"/><circle cx="742" cy="300" r="2.5"/>
+    <circle cx="1508" cy="880" r="3.5"/><circle cx="1664" cy="836" r="3.5"/>
+    <circle cx="1800" cy="912" r="3.5"/><circle cx="1656" cy="988" r="3.5"/>
+    <circle cx="1712" cy="744" r="2.5"/><circle cx="1378" cy="840" r="2.5"/>
+    <circle cx="1884" cy="834" r="2.5"/>
+    <circle cx="180" cy="930" r="2.5"/><circle cx="336" cy="986" r="3"/>
+    <circle cx="470" cy="938" r="2.5"/>
   </g>
 
-  <!-- 2. Falco detects -->
-  <path d="M 500 796 C 580 782, 620 784, 676 790" stroke="url(#beam)" stroke-width="3.5" fill="none" stroke-dasharray="12 9"/>
-  <g transform="translate(690 750)">
-    <path d="M0 44 C 46 -10, 140 -10, 186 44 C 140 98, 46 98, 0 44 Z" fill="#07221f" stroke="#2dd4bf" stroke-width="3.5"/>
-    <circle cx="93" cy="44" r="29" fill="#134e4a" stroke="#5eead4" stroke-width="3.5"/>
-    <circle cx="93" cy="44" r="10" fill="#5eead4"/>
+  <!-- The detection -->
+  <g transform="translate(330 790)">
+    <circle r="168" fill="none" stroke="#ff5c39" stroke-opacity="0.1" stroke-width="1.5"/>
+    <circle r="112" fill="none" stroke="#ff5c39" stroke-opacity="0.2" stroke-width="1.5"/>
+    <circle r="64" fill="none" stroke="#ff7a4f" stroke-opacity="0.42" stroke-width="2"/>
+    <circle r="28" fill="none" stroke="#ff9e1b" stroke-opacity="0.85" stroke-width="2.5"/>
+    <circle r="12" fill="#ff5c39"/>
   </g>
 
-  <!-- 3. Falco Talon decides -->
-  <path d="M 880 794 C 950 794, 980 794, 1022 794" stroke="#2dd4bf" stroke-opacity="0.75" stroke-width="3.5" fill="none" stroke-dasharray="12 9"/>
-  <g transform="translate(1120 794)">
-    <circle r="116" fill="none" stroke="#3b82f6" stroke-opacity="0.26" stroke-width="2"/>
-    <circle r="158" fill="none" stroke="#3b82f6" stroke-opacity="0.13" stroke-width="2"/>
-    <path d="M-80 -56 L0 -96 L80 -56 L80 56 L0 96 L-80 56 Z" fill="#11244a" stroke="#60a5fa" stroke-width="4"/>
-    <path d="M-36 -30 C -10 -2, 10 -2, 36 -30" fill="none" stroke="#93c5fd" stroke-width="8" stroke-linecap="round"/>
-    <path d="M-28 10 C -8 32, 8 32, 28 10" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round"/>
-    <path d="M0 0 L0 54" stroke="#bfdbfe" stroke-width="8" stroke-linecap="round"/>
+  <!-- The response sweeping across the cluster -->
+  <path d="M 370 778 C 700 700, 1060 636, 1700 520" stroke="url(#sweep)" stroke-width="3.6" fill="none"/>
+  <path d="M 366 818 C 760 806, 1180 764, 1860 676" stroke="url(#sweep)" stroke-width="2.2" fill="none" opacity="0.62"/>
+  <path d="M 360 744 C 660 650, 920 592, 1320 470" stroke="url(#sweep)" stroke-width="1.6" fill="none" opacity="0.4"/>
+
+  <!-- Nodes reached by the response, in Falco emerald -->
+  <g fill="none" stroke="#00b488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M1664 836 m-14 2 l10 11 l18 -24"/>
+    <path d="M1508 880 m-14 2 l10 11 l18 -24"/>
   </g>
 
-  <!-- 4. The response fans out -->
-  <g stroke-width="3.5" fill="none" stroke-dasharray="13 10">
-    <path d="M 1250 740 C 1340 690, 1400 640, 1470 606" stroke="#60a5fa" opacity="0.85"/>
-    <path d="M 1266 794 C 1360 794, 1430 794, 1498 794" stroke="#34d399" opacity="0.85"/>
-    <path d="M 1250 850 C 1340 900, 1400 944, 1470 972" stroke="#34d399" opacity="0.7"/>
-  </g>
+  <!-- Horizon -->
+  <path d="M0 1004 C 460 962, 980 1034, 1920 958" stroke="#00aec7" stroke-opacity="0.1" stroke-width="1.5" fill="none"/>
 
-  <g fill="#052e2b" stroke="#34d399" stroke-width="3">
-    <rect x="1496" y="572" width="68" height="68" rx="14"/>
-    <rect x="1506" y="760" width="68" height="68" rx="14"/>
-    <rect x="1496" y="940" width="68" height="68" rx="14"/>
-  </g>
-  <g stroke="#6ee7b7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M1514 606 L1528 620 L1550 592"/>
-    <path d="M1524 794 L1538 808 L1560 780"/>
-    <path d="M1514 974 L1528 988 L1550 960"/>
-  </g>
-
-  <g stroke="#34d399" stroke-opacity="0.35" stroke-width="1.5" fill="none">
-    <path d="M1564 606 L1700 640"/>
-    <path d="M1574 794 L1720 794"/>
-    <path d="M1564 974 L1700 940"/>
-  </g>
-  <g fill="#0b2a26" stroke="#34d399" stroke-opacity="0.5" stroke-width="2">
-    <rect x="1700" y="612" width="54" height="54" rx="12"/>
-    <rect x="1720" y="766" width="54" height="54" rx="12"/>
-    <rect x="1700" y="912" width="54" height="54" rx="12"/>
-  </g>
-  </g>
-
-  <!-- Vignette keeping the centre calm behind the title -->
-  <ellipse cx="960" cy="430" rx="900" ry="360" fill="url(#vignette)"/>
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
 </svg>
