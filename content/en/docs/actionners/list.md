@@ -79,11 +79,11 @@ rules:
   * `k8s.ns.name`
 * Use context: `false`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
-* `level`: level to apply the apply the labels, can be `node` or `pod` (default) 
+* `level`: level at which the labels are applied, can be `node` or `pod` (default) 
 * `labels`: (required) key:value map of labels to add/modify/delete (empty value means label deletion)
 
 #### Permissions
@@ -127,11 +127,11 @@ rules:
   * `k8s.ns.name`
 * Use context: `false`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
-* `level`: level to apply the apply the annotations, can be `node` or `pod` (default) 
+* `level`: level at which the annotations are applied, can be `node` or `pod` (default) 
 * `annotations`: (required) key:value map of annotations to add/modify/delete (empty value means annotation deletion)
 
 #### Permissions
@@ -257,7 +257,7 @@ rules:
   * `k8s.ns.name`
 * Use context: `true`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
@@ -313,13 +313,13 @@ For the available contexts, see [here](/docs/actionners/contexts).
   * `k8s.ns.name`
 * Use context: `true`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
 * `shell`: SHELL used to run the script (default: `/bin/sh`)
-* `script`: Script to run (use `|` to use multilines) (can't be used at the same time than `file`)
-* `file`: Shell script file (can't be used at the same time than `script`)
+* `script`: Script to run (use `|` to use multilines) (cannot be used together with `file`)
+* `file`: Shell script file (cannot be used together with `script`)
 
 #### Permissions
 
@@ -373,8 +373,8 @@ For the available contexts, see [here](/docs/actionners/contexts).
   * `k8s.pod.name`
   * `k8s.ns.name`
 * Use context: `false`
-* Output: `optionnal` (if no `output` is specified, the logs are printed in the log line)
-* Source: `syscalls`
+* Output: `optional` (when no `output` is set, the logs are printed inside the log line)
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
@@ -426,7 +426,7 @@ rules:
 * Required fields:
   * `k8s.pod.name`
   * `k8s.ns.name`
-* Use context: `true`
+* Use context: `false`
 * Output: `required`
 * Source: `syscalls`
 
@@ -477,7 +477,7 @@ rules:
 * Name: `tcpdump`
 * Category: `kubernetes`
 * Description: **Capture the network packets for the pod**
-* Continue: `true`
+* Continue: `false`
 * Required fields:
   * `k8s.pod.name`
   * `k8s.ns.name`
@@ -487,6 +487,7 @@ rules:
 
 #### Parameters
 
+* `image`: image of the container running the capture (default: `issif/tcpdump:latest`)
 * `duration`: duration in seconds of the capture (default: `5`)
 * `snaplen`: number of bytes captured for each packet (default: `4096`)
 
@@ -550,7 +551,7 @@ rules:
   * `ka.target.namespace`
 * Use context: `false`
 * Output: `n/a`
-* Source: `k8saudit`
+* Source: `k8s_audit`
 
 #### Parameters
 
@@ -672,7 +673,7 @@ The managed resources are:
   * `k8s.ns.name`
 * Use context: `false`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
@@ -721,14 +722,14 @@ rules:
   * `k8s.ns.name`
 * Use context: `false`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
 * `ignore_daemonsets`: If true, the pods which belong to a Daemonset are not terminated. (default: `false`)
 * `ignore_statefulsets`: If true, the pods which belong to a Statefulset are not terminated. (default: `false`)
 * `min_healthy_replicas`: Minimum number of healthy pods to allow the termination, can be an absolute or % value (the value must be a quoted string).
-* `ignore_error`: If true, errors during the drain will be ignored, resulting in a successful action call. Used to control subsequent actions flow. (default: `false`)
+* `ignore_errors`: If true, errors during the drain are ignored and the action is reported as successful. Used to control the flow of the subsequent actions. (default: `false`)
 * `max_wait_period`: Amount of time to wait for eviction. If not set, the actionner will immediately return after calling the API for eviction. (default: `0`)
 * `wait_period_excluded_namespaces`: List of namespaces to exclude from the waiting period. If set, pods on those namespaces won't be part of the waiting process.
 
@@ -774,12 +775,12 @@ rules:
 * Name: `sydig`
 * Category: `kubernetes`
 * Description: **Capture the syscalls packets in a pod**
-* Continue: `true`
+* Continue: `false`
 * Required fields:
   * `k8s.pod.name`
   * `k8s.ns.name`
 * Use context: `false`
-* Output: `n/a`
+* Output: `required`
 * Source: `syscalls`, `k8s_audit`
 
 #### Parameters
@@ -945,7 +946,6 @@ The category `cilium` can be initialized with a `kubeconfig` file when Falco Tal
 
 * `allow_cidr`: list of CIDR to allow anyway (eg: private subnets) (default: `0.0.0.0/0`)
 * `allow_namespaces`: list of namespaces to allow anyway
-* `order`: order of the network policy
 
 #### Permissions
 
@@ -1080,7 +1080,7 @@ For the available contexts, see [here](/docs/actionners/contexts).
 * Required GCP access:
   * `cloudfunctions.functions.call`
   * `cloudfunctions.functions.get`
-* Use context: `true`
+* Use context: `false`
 * Output: `n/a`
 * Source: `any`
 

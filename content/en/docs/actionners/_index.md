@@ -7,7 +7,7 @@ description: >
 
 The `Actionners` define the actions to apply when an event matches a rule, they are named with pattern `category:action`.
 
-The `category` allows to group `actions` and avoid multiple initializations (eg, multi Kubernetes API client, multi AWS clients, ...).
+The `category` groups `actions` and avoid multiple initializations (eg, multi Kubernetes API client, multi AWS clients, ...).
 
 Each `actionner` is configured with `parameters`, a map of values passed to the action. The values can be a string, a list (array) or a map (map[string]string). 
 
@@ -51,7 +51,7 @@ Some actionners have by default the setting `Continue` set by default to `false`
 
 ### Contexts
 
-Some `actionners` allow to specify which sources to use to inject elements in the `context` field of the event payload, before triggering the action. The context of `Falco Talon` (the rule name, the action name, the action parameters, etc) are injected anyway.
+Some `actionners` let you specify which sources to use to inject elements in the `context` field of the event payload, before triggering the action. The context of `Falco Talon` (the rule name, the action name, the action parameters, etc) are injected anyway.
 
 ### Outputs
 
