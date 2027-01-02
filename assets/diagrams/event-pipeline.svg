@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 886 260" role="img" aria-labelledby="diag-pipe-title diag-pipe-desc">
+  <title id="diag-pipe-title">How Falco Talon processes an event</title>
+  <desc id="diag-pipe-desc">An incoming event is decoded, deduplicated, matched against the rules, then its actions run in sequence; artifacts go to an output and results go to the notifiers.</desc>
+
+  <defs>
+    <marker id="pipe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head"/>
+    </marker>
+    <marker id="pipe-arrow-strong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head-strong"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="76" width="104" height="58" rx="8" class="d-box-falco"/>
+  <text x="60" y="100" text-anchor="middle" class="d-title">Event</text>
+  <text x="60" y="119" text-anchor="middle" class="d-muted">JSON payload</text>
+
+  <g>
+    <rect x="140" y="76" width="106" height="58" rx="8" class="d-box"/>
+    <text x="193" y="100" text-anchor="middle" class="d-label">1. Decode</text>
+    <text x="193" y="119" text-anchor="middle" class="d-muted">parse</text>
+  </g>
+
+  <g>
+    <rect x="274" y="76" width="118" height="58" rx="8" class="d-box"/>
+    <text x="333" y="100" text-anchor="middle" class="d-label">2. Deduplicate</text>
+    <text x="333" y="119" text-anchor="middle" class="d-muted">drop repeats</text>
+  </g>
+
+  <g>
+    <rect x="420" y="76" width="118" height="58" rx="8" class="d-box"/>
+    <text x="479" y="100" text-anchor="middle" class="d-label">3. Match</text>
+    <text x="479" y="119" text-anchor="middle" class="d-muted">rules, top to bottom</text>
+  </g>
+
+  <g>
+    <rect x="566" y="62" width="130" height="86" rx="8" class="d-box-talon"/>
+    <text x="631" y="86" text-anchor="middle" class="d-label">4. Act</text>
+    <text x="631" y="106" text-anchor="middle" class="d-muted">action 1</text>
+    <text x="631" y="124" text-anchor="middle" class="d-muted">action 2</text>
+    <text x="631" y="142" text-anchor="middle" class="d-muted">action 3</text>
+  </g>
+
+  <rect x="736" y="22" width="136" height="50" rx="8" class="d-box-ok"/>
+  <text x="804" y="44" text-anchor="middle" class="d-label">Cluster</text>
+  <text x="804" y="61" text-anchor="middle" class="d-muted">the response</text>
+
+  <rect x="736" y="88" width="136" height="50" rx="8" class="d-box"/>
+  <text x="804" y="110" text-anchor="middle" class="d-label">5. Store</text>
+  <text x="804" y="127" text-anchor="middle" class="d-muted">artifacts to the output</text>
+
+  <rect x="736" y="154" width="136" height="50" rx="8" class="d-box"/>
+  <text x="804" y="176" text-anchor="middle" class="d-label">5. Notify</text>
+  <text x="804" y="193" text-anchor="middle" class="d-muted">results to the notifiers</text>
+
+  <path d="M 114 105 L 136 105" class="d-arrow" marker-end="url(#pipe-arrow)"/>
+  <path d="M 248 105 L 270 105" class="d-arrow" marker-end="url(#pipe-arrow)"/>
+  <path d="M 394 105 L 416 105" class="d-arrow" marker-end="url(#pipe-arrow)"/>
+  <path d="M 540 105 L 562 105" class="d-arrow-strong" marker-end="url(#pipe-arrow-strong)"/>
+
+  <path d="M 700 92 C 718 92, 714 47, 732 47" class="d-arrow-strong" marker-end="url(#pipe-arrow-strong)"/>
+  <path d="M 700 111 L 732 111" class="d-arrow" marker-end="url(#pipe-arrow)"/>
+  <path d="M 700 130 C 718 130, 714 179, 732 179" class="d-arrow" marker-end="url(#pipe-arrow)"/>
+
+  <!-- Drop paths -->
+  <path d="M 333 138 L 333 182" class="d-dashed" marker-end="url(#pipe-arrow)"/>
+  <text x="340" y="178" class="d-muted">duplicate: dropped</text>
+  <path d="M 479 138 L 479 212" class="d-dashed" marker-end="url(#pipe-arrow)"/>
+  <text x="486" y="208" class="d-muted">no match: ignored</text>
+</svg>

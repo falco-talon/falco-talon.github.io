@@ -1,15 +1,14 @@
 ---
 title: Traces
-description: Traces
-categories: [Examples]
-tags: [test, sample, docs]
+description: Export OpenTelemetry traces to follow what Falco Talon did with an event
+weight: 6
 ---
 
-Falco Talon can export traces which are very useful to have observability over its performed actions.
+Falco Talon can export OpenTelemetry traces. A trace starts when an event is received and carries every action it triggered, which is the quickest way to see why a rule did, or did not, do what you expected.
 
-![images/traces_grafana.png](../images/traces_grafana.png)
+![A Falco Talon trace in Grafana: the received event, then a span per action it triggered](../images/traces_grafana.png)
 
-You can enable the traces by enabling them in the `config.yaml` and setting the address and port of the OTEL collector.
+Enable them in the `config.yaml`, and set the address and the port of your OTEL collector:
 
 ```yaml
 otel:
@@ -20,8 +19,8 @@ otel:
   timeout: 10
 ```
 
-{{% alert title="Information" color="info" %}}
-A trace is emitted for every events received by Falco Talon, you can configure the OTEL Collector to do some [tail sampling](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md) and only store the traces with actions.
+{{% alert title="Info" color="info" %}}
+A trace is emitted for every event received by Falco Talon, matching or not. To keep only the traces that led to actions, configure the OTEL Collector to do some [tail sampling](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md) 
 
 ```yaml
 ...
@@ -52,3 +51,7 @@ service:
 ...
 ```
 {{% /alert %}}
+
+The same `trace_id` appears in the structured logs and in the `context` injected into the actions, so a trace can be correlated with the logs of the same event.
+
+See [Metrics](/docs/installation_usage/metrics/) to send the metrics to the same collector.

@@ -1,94 +1,89 @@
 ---
 title: Concepts
-weight: 2
+weight: 3
 description: Understand the concepts of Falco Talon
 ---
 
-# Why we created Talon
-
-* Custom-designed for immediate response to Falco events.
-* Implement response actions without coding.
-* User experience aligned with Falco, utilizing YAML for rule customization.
-* Enables configuration of action sequences triggered by Falco rules.
-* Provides structured logging complete with trace identification.
-* Simplified deployment through Helm charts.
-* Actions can be triggered on the below Falco criteria matches:
-  * rule name `(=)`
-  * priority (`=`, `>=`)
-  * tags (`=`)
-  * output fields (`=`, `!=`)
-
 ## Architecture
 
-`Falco Talon` can receive the `events` from [`Falco`](https://falco.org) or [`Falcosidekick`](https://github.com/falcosecurity/falcosidekick):
+`Falco Talon` receives its `events` from [`Falco`](https://falco.org) directly, or through [`Falcosidekick`](https://github.com/falcosecurity/falcosidekick) when you already fan your events out to several destinations:
 
+{{< diagram src="event-sources.svg" caption="Falco can post its events to Falco Talon directly, or through Falcosidekick when they are already fanned out." >}}
 
-```
-┌──────────┐      ┌───────────────┐      ┌─────────────┐
-│  Falco   ├──────► Falcosidekick ├──────► Falco Talon │
-└──────────┘      └───────────────┘      └─────────────┘
-or
-┌──────────┐      ┌─────────────┐
-│  Falco   ├──────► Falco Talon │
-└──────────┘      └─────────────┘
-```
+Both are plain HTTP: Falco Talon exposes an endpoint, and whoever sends the event `POST`s a JSON payload to it. See [Sources](/docs/installation_usage/sources/) for how to configure each of them.
+
+## How an event is processed
+
+Once an event reaches Falco Talon, it always goes through the same pipeline:
+
+{{< diagram src="event-pipeline.svg" caption="Every event goes through the same five steps." >}}
+
+1. **Decode.** The JSON payload sent by Falco is parsed into an event.
+2. **Deduplicate.** Events repeating the same origin action are discarded, see [Deduplication](#deduplication) below.
+3. **Match.** The rules are evaluated from top to bottom. Every rule that matches triggers its actions, unless one of them sets `continue: false`, which stops the evaluation of the remaining rules.
+4. **Act.** The actions of the rule run in sequence. Each action calls an actionner, optionally enriched with a context, and can stop the sequence.
+5. **Store and notify.** Artifacts produced by an action are sent to its output, and the result of the action is sent to the notifiers.
 
 ## Keywords
 
 ### Event
 
-Represents a possible threat or suspicious action detected by `Falco` and forwarded to its outputs (file, http, program, stdout).
+A possible threat or suspicious action detected by `Falco` and forwarded to its outputs.
 
 For example:
-  - [BPF Program Not Profiled](https://thomas.labarussias.fr/falco-rules-explorer/?source=syscalls&hash=1f6f21e3cf389d5b1970006c3acc1a92)
-  - [Service Account Created in Kube Namespace](https://thomas.labarussias.fr/falco-rules-explorer/?source=k8s_audit&hash=b5a8cad895c664de9e626483fe9bbc91)
-  - [Exfiltrating Artifacts via Kubernetes Control Plane](https://thomas.labarussias.fr/falco-rules-explorer/?source=syscalls&hash=895b0567a065496ab1c5e877c9afc8c7)
+
+* [BPF Program Not Profiled](https://thomas.labarussias.fr/falco-rules-explorer/?source=syscalls&hash=1f6f21e3cf389d5b1970006c3acc1a92)
+* [Service Account Created in Kube Namespace](https://thomas.labarussias.fr/falco-rules-explorer/?source=k8s_audit&hash=b5a8cad895c664de9e626483fe9bbc91)
+* [Exfiltrating Artifacts via Kubernetes Control Plane](https://thomas.labarussias.fr/falco-rules-explorer/?source=syscalls&hash=895b0567a065496ab1c5e877c9afc8c7)
 
 ### Rule
 
-The rule define the criteria for linking the events with the actions to run.
+A rule defines the criteria that link events to the actions to run.
 
-See [here](/docs/rules) to know more.
+See [Rules](/docs/rules/) to know more.
 
 ### Action
 
-Each rule can sequentially run actions, each action refers to an actionner to know what to do.
+Each rule runs its actions in sequence; each action refers to an actionner, which does the work.
 
-See [here](/docs/rules/#action) to know more.
+See [Action](/docs/rules/#action) to know more.
 
 ### Actionner
 
-It defines what the action will do.
+An actionner defines what an action actually does. Actionners are named `category:action`, where the category groups those sharing a client, such as the Kubernetes API or an AWS session.
 
 For example:
-- [kubernetes:terminate](https://falco-talon.github.io/docs/actionners/list/#kubernetesterminate)
-- [kubernetes:networkpolicy](https://falco-talon.github.io/docs/actionners/list/#kubernetesnetworkpolicy)
-- [kubernetes:script](https://falco-talon.github.io/docs/actionners/list/#kubernetesscript)
 
-See [here](/docs/actionners) to know more.
+* [kubernetes:terminate](/docs/actionners/list/#kubernetesterminate)
+* [kubernetes:networkpolicy](/docs/actionners/list/#kubernetesnetworkpolicy)
+* [kubernetes:script](/docs/actionners/list/#kubernetesscript)
+
+See [Actionners](/docs/actionners/) to know more.
 
 ### Notifier
 
-It defines what outputs to notify with the result of the action.
+A notifier defines where to report the result of an action: Slack, SMTP, Loki, Elasticsearch, a Kubernetes event or any webhook.
 
-See [here](/docs/notifiers) to know more.
+See [Notifiers](/docs/notifiers/) to know more.
 
 ### Output
 
-Some `actionners` allow or require an `output` section. The `output` is the where target to store the resulting artifact that might has been created by the `actionner`. For example, the `actionner` `kubernetes:log` just allows to set an `output` to store the collected logs, if nothing is set, then they are printed in the stdout inside the log line; the `kubernetes:download` on its side requires an output to store the downloaded file from the pod.
+Some `actionners` allow or require an `output`: the target where the resulting artifact is stored. For example, `kubernetes:log` only allows an output to store the collected logs, and prints them inside the log line when none is set, whereas `kubernetes:download` requires one to store the file downloaded from the pod.
 
-See [here](/docs/outputs) to know more.
+See [Outputs](/docs/outputs/) to know more.
 
 ### Context
 
-The `context` is composed of elements from the original `Falco` event, from `Falco Talon` and other sources, that can be used to dynamically configure the `actions`. Some `actionners` allow also to specify extra sources of information. 
+The `context` is made of elements taken from the original `Falco` event, from `Falco Talon` itself and from other sources, and can be used to configure the `actions` dynamically. Some `actionners` also accept extra sources of information, such as the cloud provider or the Kubernetes node.
 
-See [here](/docs/actionners/contexts) to know more.
+See [Contexts](/docs/actionners/contexts/) to know more.
 
 ### Deduplication
 
-`Falco Talon` is able to de-duplicate the received events from Falco. It may happen `Falco` triggers the same rule multiple times for the same origin action (eg: change of thread.id) and `Falco Talon` can de-duplicate these events to avoid to run several times the same action.
+`Falco Talon` deduplicates the events it receives. `Falco` may trigger the same rule several times for a single origin action, for example because the thread ID changed, and deduplication avoids running the same action over and over.
 
-The de-deduplication function can also work in a multi pods in Kubernetes context, `Falco Talon` will create a [lease](https://kubernetes.io/docs/concepts/architecture/leases/) to elect a leader that will aggregate all events from the other `Falco Talon` pods. In case of any issue, a new leader is automatically elected.
+It also works when several replicas of `Falco Talon` run in the same cluster: a [lease](https://kubernetes.io/docs/concepts/architecture/leases/) is used to elect a leader that aggregates the events coming from all the other replicas. If the leader disappears, a new one is elected automatically.
 
-See [here](/docs/configuration/#configuration) for the settings.
+{{< diagram src="deduplication.svg" caption="With several replicas, a lease elects the leader that aggregates and deduplicates the events." >}}
+
+See [Configuration](/docs/configuration/) for the related settings.

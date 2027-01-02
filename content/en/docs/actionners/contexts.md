@@ -5,9 +5,9 @@ description: >
   Available contexts for the actionners
 ---
 
-The `context` is composed of elements from the original `Falco` event, from `Falco Talon` and other sources, these elements can be used to dynamically configure the `actions` to perform. They are all exposed as environment variables that can be used as tokens to replace in the `parameters` of the `actions`.
+The `context` is made of elements taken from the original `Falco` event, from `Falco Talon` itself and from other sources. These elements configure the `actions` dynamically: they are all exposed as environment variables, which can be used as tokens in the `parameters` of the `actions`.
 
-Except those from `Falco`, all the informations are also injected into a `context` section in the original payload (JSON) before the run of the action, it's useful for the `actionners` using a third party system (ie: `aws:lambda`) to have the original `Falco` event and the context of what `Falco Talon` did.
+Except for those coming from `Falco`, all of them are also injected into a `context` section of the original JSON payload before the action runs. This is what allows an `actionner` relying on a third-party system, such as `aws:lambda`, to receive both the original `Falco` event and what `Falco Talon` did with it.
 
 Example:
 ```json
@@ -54,47 +54,47 @@ Example:
 ```
 
 {{% alert title="Info" color="info" %}}
-Having the information exposed as environment variables allows to use them as tokens to replace in some actionners like `kubernetes:script`, `kubernetes:download`, ...
-Their presences in the `context` section of the payload (JSON) is useful for the actionners based on third parties like `aws:lambda`.
+Exposing this information as environment variables is what lets you use it as tokens in actionners such as `kubernetes:script` or `kubernetes:download`.
+Its presence in the `context` section of the JSON payload is what makes it available to actionners relying on third parties, such as `aws:lambda`.
 {{% /alert %}}
 
-### Falco
+## Falco
 
-The exposed env vars concerning `Falco` are exported as environment variables:
-- `PRIORITY`: the priority of the Falco events
-- `HOSTNAME`: the hostname where the Falco event occured
-- `SOURCE`: the source for the Falco event
+The environment variables coming from `Falco` are:
+- `PRIORITY`: the priority of the Falco event
+- `HOSTNAME`: the hostname where the Falco event occurred
+- `SOURCE`: the source of the Falco event
 - `RULE`: the name of the rule that created the Falco event
-- `TAGS`: a comma separated list of the tags associated with the Falco event
-- All the `OutputFields` of the Falco event are exported, in uppercase, with the dots replaced by `_` and the brackets `[ ]` removed, examples:
-  - `fd.name` > `FD_NAME`
-  - `proc.args[0]` > `PROC_ARGS_0`
+- `TAGS`: a comma-separated list of the tags associated with the Falco event
+- all the `OutputFields` of the Falco event, in uppercase, with the dots replaced by `_` and the brackets `[ ]` removed, for example:
+  - `fd.name` becomes `FD_NAME`
+  - `proc.args[0]` becomes `PROC_ARGS_0`
 
-### Falco Talon
+## Falco Talon
 
-The exposed env vars concerning `Falco` are:
+The environment variables coming from `Falco Talon` are:
 - `FALCO_TALON_RULE`: the name of the Falco Talon rule that matches
-- `FALCO_TALON_RULE_CONTINUE`: if the Falco Talon rule allows to continue or not
-- `FALCO_TALON_RULE_DRYRUN`: if the Falco Talon rule dry runs or not
-- `FALCO_TALON_RULE_ACTION`: the name of the action triggered by the Falco Rule
-- `FALCO_TALON_RULE_ACTION_CONTINUE`: if the action triggered by the Falco Rule allows to continue or not
-- `FALCO_TALON_RULE_ACTION_IGNORE_ERRORS`: if the action triggered by the Falco Rule ignores the errors or not
-- `FALCO_TALON_RULE_ACTION_PARAMETERS`: a json payload with parameters of the action triggered by the Falco Rule
-- `FALCO_TALON_RULE_ACTIONNER`: the actionner used by the action triggered by the Falco Rule
+- `FALCO_TALON_RULE_CONTINUE`: whether the rule lets the following rules be evaluated
+- `FALCO_TALON_RULE_DRYRUN`: whether the rule runs in dry-run mode
+- `FALCO_TALON_RULE_ACTION`: the name of the action being run
+- `FALCO_TALON_RULE_ACTION_CONTINUE`: whether the action lets the following actions run
+- `FALCO_TALON_RULE_ACTION_IGNORE_ERRORS`: whether the action ignores its errors
+- `FALCO_TALON_RULE_ACTION_PARAMETERS`: a JSON payload with the parameters of the action
+- `FALCO_TALON_RULE_ACTIONNER`: the actionner used by the action
 
-Moreover, some `actionners` allow also to specify extra sources of information. 
+On top of these, some `actionners` accept extra sources of information.
 
-### Other sources (optionnal)
+## Other sources (optional)
 
-#### AWS
+### AWS
 
-For injecting some informations retrieved from AWS IMDS, use the source: `aws` (lower case).
+For injecting some information retrieved from AWS IMDS, use the source: `aws` (lower case).
 
 In the `context` section of the payload:
 ```json
     "context": {
-        "aws.intance.profile": "myprofile",
-        "aws.instance.profile.id": "myprofileid",
+        "aws.instance_profile_arn": "arn:aws:iam::123456789012:instance-profile/myprofile",
+        "aws.instance_profile_id": "myprofileid",
         "aws.region": "us-east-1",
     }
 ```
@@ -104,9 +104,9 @@ As env vars:
   - `AWS_INSTANCE_PROFILE_ID`
   - `AWS_REGION`
 
-#### k8snode
+### k8snode
 
-For injecting some informations retrieved from the node, use the source: `k8snode`.
+For injecting some information retrieved from the node, use the source: `k8snode`.
 
 In the `context` section of the payload:
 ```json
@@ -116,7 +116,7 @@ In the `context` section of the payload:
         "node.role": "worker",
         "node.topology.zone": "zonea",
         "node.topology.region": "region",
-        "node.spec.providedid": "id",
+        "node.spec.providerid": "id",
     }
 ```
 
@@ -126,4 +126,4 @@ As env vars:
   - `NODE_ROLE`
   - `NODE_TOPOLOGY_ZONE`
   - `NODE_TOPOLOGY_REGION`
-  - `NODE_SPEC_PROVIDEDID`
+  - `NODE_SPEC_PROVIDERID`

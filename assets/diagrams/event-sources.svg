@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="diag-src-title diag-src-desc">
+  <title id="diag-src-title">The two ways Falco Talon can receive events</title>
+  <desc id="diag-src-desc">Falco can POST its events directly to Falco Talon, or send them to Falcosidekick, which fans them out to several destinations including Falco Talon.</desc>
+
+  <defs>
+    <marker id="src-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head"/>
+    </marker>
+    <marker id="src-arrow-strong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head-strong"/>
+    </marker>
+  </defs>
+
+  <!-- Option A -->
+  <text x="20" y="28" class="d-title">Directly</text>
+  <rect x="20" y="42" width="120" height="54" rx="8" class="d-box-falco"/>
+  <text x="80" y="75" text-anchor="middle" class="d-title">Falco</text>
+
+  <path d="M 144 69 L 256 69" class="d-arrow-strong" marker-end="url(#src-arrow-strong)"/>
+  <text x="200" y="59" text-anchor="middle" class="d-mono">HTTP POST</text>
+
+  <rect x="260" y="42" width="150" height="54" rx="8" class="d-box-talon"/>
+  <text x="335" y="75" text-anchor="middle" class="d-title">Falco Talon</text>
+
+  <!-- Option B -->
+  <text x="20" y="152" class="d-title">Through Falcosidekick</text>
+  <rect x="20" y="166" width="120" height="54" rx="8" class="d-box-falco"/>
+  <text x="80" y="199" text-anchor="middle" class="d-title">Falco</text>
+
+  <path d="M 144 193 L 186 193" class="d-arrow" marker-end="url(#src-arrow)"/>
+
+  <rect x="190" y="166" width="150" height="54" rx="8" class="d-box"/>
+  <text x="265" y="193" text-anchor="middle" class="d-title">Falcosidekick</text>
+  <text x="265" y="210" text-anchor="middle" class="d-muted">fans the events out</text>
+
+  <path d="M 344 193 L 386 193" class="d-arrow-strong" marker-end="url(#src-arrow-strong)"/>
+  <rect x="390" y="166" width="150" height="54" rx="8" class="d-box-talon"/>
+  <text x="465" y="199" text-anchor="middle" class="d-title">Falco Talon</text>
+
+  <path d="M 265 162 C 265 120, 653 112, 653 160" class="d-dashed" marker-end="url(#src-arrow)"/>
+  <rect x="566" y="166" width="174" height="54" rx="8" class="d-box"/>
+  <text x="653" y="193" text-anchor="middle" class="d-label">Other destinations</text>
+  <text x="653" y="210" text-anchor="middle" class="d-muted">Elasticsearch, Slack, …</text>
+</svg>

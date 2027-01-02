@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="diag-rule-title diag-rule-desc">
+  <title id="diag-rule-title">Anatomy of a Falco Talon rule</title>
+  <desc id="diag-rule-desc">A rule has a match section listing the criteria an event must satisfy, and a list of actions run in sequence, each one calling an actionner and optionally writing to an output.</desc>
+
+  <defs>
+    <marker id="rule-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head"/>
+    </marker>
+    <marker id="rule-arrow-strong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head-strong"/>
+    </marker>
+  </defs>
+
+  <!-- Incoming event -->
+  <rect x="8" y="112" width="132" height="86" rx="8" class="d-box-falco"/>
+  <text x="74" y="138" text-anchor="middle" class="d-title">Falco event</text>
+  <text x="74" y="158" text-anchor="middle" class="d-mono">rule, priority,</text>
+  <text x="74" y="175" text-anchor="middle" class="d-mono">tags, source,</text>
+  <text x="74" y="192" text-anchor="middle" class="d-mono">output_fields</text>
+
+  <path d="M 144 155 L 178 155" class="d-arrow" marker-end="url(#rule-arrow)"/>
+
+  <!-- match -->
+  <rect x="182" y="54" width="214" height="202" rx="10" class="d-box"/>
+  <text x="198" y="80" class="d-title">match</text>
+  <text x="198" y="98" class="d-muted">all criteria must be satisfied</text>
+
+  <text x="198" y="128" class="d-mono">rules: [ … ]</text>
+  <text x="330" y="128" class="d-muted">OR</text>
+
+  <text x="198" y="156" class="d-mono">priority: &gt;=Critical</text>
+  <text x="198" y="184" class="d-mono">source: syscall</text>
+  <text x="198" y="212" class="d-mono">tags: [ a, b ]</text>
+  <text x="330" y="212" class="d-muted">AND</text>
+  <text x="198" y="240" class="d-mono">output_fields: [ … ]</text>
+
+  <path d="M 400 155 L 434 155" class="d-arrow-strong" marker-end="url(#rule-arrow-strong)"/>
+  <text x="417" y="145" text-anchor="middle" class="d-muted">match</text>
+
+  <!-- actions -->
+  <rect x="438" y="30" width="248" height="250" rx="10" class="d-box-talon"/>
+  <text x="454" y="56" class="d-title">actions</text>
+  <text x="454" y="74" class="d-muted">run in sequence, from top to bottom</text>
+
+  <rect x="454" y="86" width="216" height="52" rx="6" class="d-box"/>
+  <text x="466" y="106" class="d-mono">1. kubernetes:log</text>
+  <text x="466" y="126" class="d-muted">artifact → output</text>
+
+  <rect x="454" y="150" width="216" height="52" rx="6" class="d-box"/>
+  <text x="466" y="170" class="d-mono">2. kubernetes:networkpolicy</text>
+  <text x="466" y="190" class="d-muted">ignore_errors: true</text>
+
+  <rect x="454" y="214" width="216" height="52" rx="6" class="d-box"/>
+  <text x="466" y="234" class="d-mono">3. kubernetes:terminate</text>
+  <text x="466" y="254" class="d-muted">continue: false → stops here</text>
+
+  <path d="M 562 142 L 562 146" class="d-arrow" marker-end="url(#rule-arrow)"/>
+  <path d="M 562 206 L 562 210" class="d-arrow" marker-end="url(#rule-arrow)"/>
+
+  <path d="M 674 112 L 714 112" class="d-arrow" marker-end="url(#rule-arrow)"/>
+  <rect x="700" y="86" width="92" height="52" rx="6" class="d-box"/>
+  <text x="746" y="118" text-anchor="middle" class="d-label">Output</text>
+
+  <path d="M 674 240 L 714 240" class="d-arrow" marker-end="url(#rule-arrow)"/>
+  <rect x="700" y="214" width="92" height="52" rx="6" class="d-box"/>
+  <text x="746" y="246" text-anchor="middle" class="d-label">Notifiers</text>
+
+  <!-- no match -->
+  <path d="M 289 260 L 289 302" class="d-dashed" marker-end="url(#rule-arrow)"/>
+  <text x="298" y="298" class="d-muted">no match: the next rule is evaluated</text>
+</svg>

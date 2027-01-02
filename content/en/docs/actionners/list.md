@@ -15,7 +15,7 @@ The category `kubernetes` can be initialized with a `kubeconfig` file when Falco
 
 * Name: `terminate`
 * Category: `kubernetes`
-* Description: **Terminate the pod**
+* Description: **Terminate a pod**
 * Continue: `false`
 * Required fields:
   * `k8s.pod.name`
@@ -79,14 +79,16 @@ rules:
   * `k8s.ns.name`
 * Use context: `false`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
-* `level`: level to apply the apply the labels, can be `node` or `pod` (default) 
+* `level`: level at which the labels are applied, can be `node` or `pod` (default) 
 * `labels`: (required) key:value map of labels to add/modify/delete (empty value means label deletion)
 
 #### Permissions
+
+The permissions on `nodes` are only needed when the action uses `level: node`.
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -127,14 +129,16 @@ rules:
   * `k8s.ns.name`
 * Use context: `false`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
-* `level`: level to apply the apply the annotations, can be `node` or `pod` (default) 
+* `level`: level at which the annotations are applied, can be `node` or `pod` (default) 
 * `annotations`: (required) key:value map of annotations to add/modify/delete (empty value means annotation deletion)
 
 #### Permissions
+
+The permissions on `nodes` are only needed when the action uses `level: node`.
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -257,7 +261,7 @@ rules:
   * `k8s.ns.name`
 * Use context: `true`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
@@ -313,13 +317,13 @@ For the available contexts, see [here](/docs/actionners/contexts).
   * `k8s.ns.name`
 * Use context: `true`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
 * `shell`: SHELL used to run the script (default: `/bin/sh`)
-* `script`: Script to run (use `|` to use multilines) (can't be used at the same time than `file`)
-* `file`: Shell script file (can't be used at the same time than `script`)
+* `script`: Script to run (use `|` to use multilines) (cannot be used together with `file`)
+* `file`: Shell script file (cannot be used together with `script`)
 
 #### Permissions
 
@@ -373,8 +377,8 @@ For the available contexts, see [here](/docs/actionners/contexts).
   * `k8s.pod.name`
   * `k8s.ns.name`
 * Use context: `false`
-* Output: `optionnal` (if no `output` is specified, the logs are printed in the log line)
-* Source: `syscalls`
+* Output: `optional` (when no `output` is set, the logs are printed inside the log line)
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
@@ -426,7 +430,7 @@ rules:
 * Required fields:
   * `k8s.pod.name`
   * `k8s.ns.name`
-* Use context: `true`
+* Use context: `false`
 * Output: `required`
 * Source: `syscalls`
 
@@ -461,10 +465,10 @@ rules:
 #### Example
 
 ```yaml
-- action: Get logs of the pod
+- action: Download the suspicious file
   actionner: kubernetes:download
   parameters:
-    tail_lines: 200
+    file: /tmp/suspicious-binary
   output:
     target: aws:s3
     parameters:
@@ -476,8 +480,8 @@ rules:
 
 * Name: `tcpdump`
 * Category: `kubernetes`
-* Description: **Capture the network packets for the pod**
-* Continue: `true`
+* Description: **Capture the network packets in a pod**
+* Continue: `false`
 * Required fields:
   * `k8s.pod.name`
   * `k8s.ns.name`
@@ -487,6 +491,7 @@ rules:
 
 #### Parameters
 
+* `image`: image of the container running the capture (default: `issif/tcpdump:latest`)
 * `duration`: duration in seconds of the capture (default: `5`)
 * `snaplen`: number of bytes captured for each packet (default: `4096`)
 
@@ -542,7 +547,7 @@ rules:
 
 * Name: `delete`
 * Category: `kubernetes`
-* Description: **Delete the resource**
+* Description: **Delete a resource**
 * Continue: `false`
 * Required fields:
   * `ka.target.resource`
@@ -550,7 +555,7 @@ rules:
   * `ka.target.namespace`
 * Use context: `false`
 * Output: `n/a`
-* Source: `k8saudit`
+* Source: `k8s_audit`
 
 #### Parameters
 
@@ -642,23 +647,22 @@ rules:
 ```yaml
 - action: Delete the suspicious resource
   actionner: kubernetes:delete
-  parameters:
-    tail_lines: 200
 ```
 
 {{% alert title="Info" color="info" %}}
-The managed resources are:
-- namespace
-- configmap
-- secret
-- deployment
-- daemonset
-- service
-- serviceaccount  
-- replicaset
-- statefulset
-- role
-- clusterole
+This actionner reads `ka.target.resource`, `ka.target.name` and `ka.target.namespace` from the event, so it only works with `k8s_audit` events. The resources it can delete are:
+
+- namespaces
+- configmaps
+- secrets
+- deployments
+- daemonsets
+- services
+- serviceaccounts
+- replicasets
+- statefulsets
+- roles
+- clusterroles
 {{% /alert %}}
 
 ### `kubernetes:cordon`
@@ -672,7 +676,7 @@ The managed resources are:
   * `k8s.ns.name`
 * Use context: `false`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
@@ -721,14 +725,14 @@ rules:
   * `k8s.ns.name`
 * Use context: `false`
 * Output: `n/a`
-* Source: `syscalls`
+* Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
 * `ignore_daemonsets`: If true, the pods which belong to a Daemonset are not terminated. (default: `false`)
 * `ignore_statefulsets`: If true, the pods which belong to a Statefulset are not terminated. (default: `false`)
 * `min_healthy_replicas`: Minimum number of healthy pods to allow the termination, can be an absolute or % value (the value must be a quoted string).
-* `ignore_error`: If true, errors during the drain will be ignored, resulting in a successful action call. Used to control subsequent actions flow. (default: `false`)
+* `ignore_errors`: If true, errors during the drain are ignored and the action is reported as successful. Used to control the flow of the subsequent actions. (default: `false`)
 * `max_wait_period`: Amount of time to wait for eviction. If not set, the actionner will immediately return after calling the API for eviction. (default: `0`)
 * `wait_period_excluded_namespaces`: List of namespaces to exclude from the waiting period. If set, pods on those namespaces won't be part of the waiting process.
 
@@ -771,23 +775,23 @@ rules:
 
 ### `kubernetes:sysdig`
 
-* Name: `sydig`
+* Name: `sysdig`
 * Category: `kubernetes`
 * Description: **Capture the syscalls packets in a pod**
-* Continue: `true`
+* Continue: `false`
 * Required fields:
-  * `k8s.pod.name`
-  * `k8s.ns.name`
+  * `k8s.ns.name` and `k8s.pod.name` for `syscalls` events
+  * `ka.target.namespace` and `ka.target.pod.name` or `ka.target.name` for `k8s_audit` events
 * Use context: `false`
-* Output: `n/a`
+* Output: `required`
 * Source: `syscalls`, `k8s_audit`
 
 #### Parameters
 
 * `buffer_size`: Size of the buffer to record for each event (default: `2048`)
 * `duration`: Duration of the capture in seconds (default: `5`)
-* `image`: Image to use (default: `image/sysdig:latest`)
-* `scope`: Scope of the capture, `node` ou `pod` (default)
+* `image`: Image of the container running the capture (default: `issif/sysdig:latest`)
+* `scope`: Scope of the capture, `node` or `pod` (default: `pod`)
 
 #### Permissions
 
@@ -858,7 +862,7 @@ The category `calico` can be initialized with a `kubeconfig` file when Falco Tal
 
 * `allow_cidr`: list of CIDR to allow anyway (eg: private subnets) (default: `0.0.0.0/0`)
 * `allow_namespaces`: list of namespaces to allow anyway
-* `order`: order of the network policy
+* `order`: order of the network policy, the lower the value the higher the precedence (default: `0`)
 
 #### Permissions
 
@@ -945,7 +949,6 @@ The category `cilium` can be initialized with a `kubeconfig` file when Falco Tal
 
 * `allow_cidr`: list of CIDR to allow anyway (eg: private subnets) (default: `0.0.0.0/0`)
 * `allow_namespaces`: list of namespaces to allow anyway
-* `order`: order of the network policy
 
 #### Permissions
 
@@ -1017,7 +1020,7 @@ rules:
 
 * Name: `lambda`
 * Category: `aws`
-* Description: **Invoke an AWS lambda forwarding the Falco event payload**
+* Description: **Invoke an AWS lambda function forwarding the Falco event payload**
 * Continue: `true`
 * Required AWS access:
   * `sts:getCallerIdentity`
@@ -1075,12 +1078,12 @@ For the available contexts, see [here](/docs/actionners/contexts).
 
 * Name: `function`
 * Category: `gcp`
-* Description: **Invoke an GCP Function forwarding the Falco event payload**
+* Description: **Invoke a GCP function forwarding the Falco event payload**
 * Continue: `true`
 * Required GCP access:
   * `cloudfunctions.functions.call`
   * `cloudfunctions.functions.get`
-* Use context: `true`
+* Use context: `false`
 * Output: `n/a`
 * Source: `any`
 

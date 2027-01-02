@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -46 900 376" role="img" aria-labelledby="diag-arch-title diag-arch-desc">
+  <title id="diag-arch-title">Falco Talon between Falco and the cluster</title>
+  <desc id="diag-arch-desc">Falco detects a threat and emits an event. Falco Talon matches it against its rules, runs actions on Kubernetes or a cloud provider, stores artifacts in an object store and reports the result to notifiers.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head"/>
+    </marker>
+    <marker id="arrow-strong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head-strong"/>
+    </marker>
+  </defs>
+
+  <!-- Workload -->
+  <rect x="10" y="132" width="132" height="66" rx="8" class="d-box-threat"/>
+  <text x="76" y="160" text-anchor="middle" class="d-title">Workload</text>
+  <text x="76" y="180" text-anchor="middle" class="d-muted">suspicious behaviour</text>
+
+  <!-- Falco -->
+  <rect x="190" y="132" width="118" height="66" rx="8" class="d-box-falco"/>
+  <text x="249" y="160" text-anchor="middle" class="d-title">Falco</text>
+  <text x="249" y="180" text-anchor="middle" class="d-muted">detection</text>
+
+  <!-- Talon -->
+  <rect x="356" y="106" width="154" height="118" rx="10" class="d-box-talon"/>
+  <text x="433" y="134" text-anchor="middle" class="d-title">Falco Talon</text>
+  <line x1="372" y1="146" x2="494" y2="146" class="d-arrow" stroke-width="1"/>
+  <text x="433" y="168" text-anchor="middle" class="d-label">match the rules</text>
+  <text x="433" y="189" text-anchor="middle" class="d-label">run the actions</text>
+  <text x="433" y="210" text-anchor="middle" class="d-muted">in milliseconds</text>
+
+  <!-- Targets -->
+  <rect x="576" y="26" width="314" height="64" rx="8" class="d-box-ok"/>
+  <text x="598" y="50" class="d-title">Actionners</text>
+  <text x="598" y="70" class="d-mono">terminate · networkpolicy · drain</text>
+  <text x="598" y="84" class="d-mono">exec · tcpdump · lambda · …</text>
+
+  <rect x="576" y="106" width="314" height="56" rx="8" class="d-box"/>
+  <text x="598" y="130" class="d-title">Outputs</text>
+  <text x="598" y="150" class="d-mono">aws:s3 · gcp:gcs · minio:s3 · file</text>
+
+  <rect x="576" y="178" width="314" height="64" rx="8" class="d-box"/>
+  <text x="598" y="202" class="d-title">Notifiers</text>
+  <text x="598" y="222" class="d-mono">slack · smtp · loki · webhook</text>
+  <text x="598" y="236" class="d-mono">elasticsearch · k8sevents</text>
+
+  <rect x="576" y="258" width="314" height="52" rx="8" class="d-box"/>
+  <text x="598" y="282" class="d-title">Observability</text>
+  <text x="598" y="300" class="d-mono">metrics · traces · structured logs</text>
+
+  <!-- Flows -->
+  <path d="M 144 165 L 186 165" class="d-arrow" marker-end="url(#arrow)"/>
+  <path d="M 310 165 L 352 165" class="d-arrow-strong" marker-end="url(#arrow-strong)"/>
+  <text x="331" y="155" text-anchor="middle" class="d-muted">event</text>
+
+  <path d="M 512 146 C 544 146, 544 58, 572 58" class="d-arrow-strong" marker-end="url(#arrow-strong)"/>
+  <path d="M 512 162 C 544 162, 544 134, 572 134" class="d-arrow" marker-end="url(#arrow)"/>
+  <path d="M 512 178 C 544 178, 544 210, 572 210" class="d-arrow" marker-end="url(#arrow)"/>
+  <path d="M 512 196 C 548 196, 548 284, 572 284" class="d-dashed" marker-end="url(#arrow)"/>
+
+  <!-- Feedback loop -->
+  <path d="M 733 22 C 733 -30, 76 -30, 76 128" class="d-dashed" marker-end="url(#arrow)"/>
+  <text x="404" y="-34" text-anchor="middle" class="d-muted">the response is applied to the workload</text>
+</svg>

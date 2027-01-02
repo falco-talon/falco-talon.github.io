@@ -1,13 +1,13 @@
 ---
 title: Actionners
-weight: 5
+weight: 6
 description: >
-  Actionners are the built-it actions to react to the events
+  Actionners are the built-in actions Falco Talon can run
 ---
 
-The `Actionners` define the actions to apply when an event matches a rule, they are named with pattern `category:action`.
+The `Actionners` define the actions to apply when an event matches a rule, and are named with the pattern `category:action`.
 
-The `category` allows to group `actions` and avoid multiple initializations (eg, multi Kubernetes API client, multi AWS clients, ...).
+The `category` groups the `actions` sharing a client, which avoids initialising it several times (one Kubernetes API client, one AWS session, and so on).
 
 Each `actionner` is configured with `parameters`, a map of values passed to the action. The values can be a string, a list (array) or a map (map[string]string). 
 
@@ -40,7 +40,7 @@ Example:
   parameters:
     aws_lambda_name: my-function
     aws_lambda_alias_or_version: $LATEST
-  contexts:
+  additional_contexts:
     - aws
     - k8snode
 ```
@@ -49,11 +49,11 @@ Example:
 Some actionners have by default the setting `Continue` set by default to `false`, this stops the evaluation of the next actions of the rule. It can be overridden.
 {{% /alert %}}
 
-### Contexts
+## Contexts
 
-Some `actionners` allow to specify which sources to use to inject elements in the `context` field of the event payload, before triggering the action. The context of `Falco Talon` (the rule name, the action name, the action parameters, etc) are injected anyway.
+Some `actionners` let you specify which sources to use to inject elements in the `context` field of the event payload, before triggering the action. The context of `Falco Talon` (the rule name, the action name, the action parameters, etc) are injected anyway.
 
-### Outputs
+## Outputs
 
 Some `actionners` allow or require to specify a destination for the generated/collected artifacts. See [here](/docs/outputs) to know more.
 

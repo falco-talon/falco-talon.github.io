@@ -7,11 +7,11 @@ description: >
 
 ## `k8sevents`
 
-This notifiers creates a [k8s event](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.19/##event-v1-events-k8s-io) in the target resource namespace.
+This notifier creates a [k8s event](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.19/##event-v1-events-k8s-io) in the target resource namespace.
 
 ### Parameters
 
-No configuration is requested.
+No configuration needed.
 
 ### Permissions
 
@@ -75,10 +75,10 @@ type: Normal
 
 |    Setting    |                                      Default                                      |        Description         |         |
 | ------------- | --------------------------------------------------------------------------------- | -------------------------- | ------- |
-| `webhook_url` | n/a                                                                               | Webhook URL                |         |
+| `webhook_url` | n/a                                                                               | (*required*) Webhook URL                |         |
 | `icon`        | `https://upload.wikimedia.org/wikipedia/commons/2/26/Circaetus_gallicus_claw.jpg` | Avatar for messages        |         |
 | `username`    | `Falco Talon`                                                                     | Username for messages      |         |
-| `footer`      | `https://github.com/Issif/falco-talon`                                            | Footer for messages        |         |
+| `footer`      | `http://github.com/falcosecurity/falco-talon`                                     | Footer for messages        |         |
 | `format`      | `long`                                                                            | Format for messages (`long | short`) |
 
 ### Example
@@ -89,7 +89,7 @@ notifiers:
     webhook_url: "https://hooks.slack.com/services/XXXX"
     icon: "https://upload.wikimedia.org/wikipedia/commons/2/26/Circaetus_gallicus_claw.jpg"
     username: "Falco Talon"
-    footer: "https://github.com/Falco-Talon/falco-talon"
+    footer: "https://github.com/falcosecurity/falco-talon"
     format: long
 ```
 
@@ -97,11 +97,11 @@ notifiers:
 
 with `format: short`:
 
-![images/slack_short.png](../images/slack_short.png)
+![A short Slack notification: the rule, the action and its status on one line](../images/slack_short.png)
 
 with `format: long`:
 
-![images/slack_long.png](../images/slack_long.png)
+![A long Slack notification: the rule, the action, the actionner, the pod, the namespace and the full Falco output](../images/slack_long.png)
 
 
 ## `loki`
@@ -110,7 +110,7 @@ with `format: long`:
 
 |     Setting      | Default |         Description          |
 | ---------------- | ------- | ---------------------------- |
-| `url`            | n/a     | http://{domain or ip}:{port} |
+| `url`            | n/a     | (*required*) http://{domain or ip}:{port} |
 | `user`           | n/a     | User for Grafana Logs        |
 | `api_key`        | n/a     | API Key for Grafana Logs     |
 | `tenant`         | n/a     | Add the Tenant header        |
@@ -121,27 +121,27 @@ with `format: long`:
 ```yaml
 notifiers:
   loki:
-    host_port: "https://xxxxx"
+    url: "https://xxxxx"
     user: "xxxx"
     api_key: "xxxxx"
 ```
 
 ### Result
 
-![images/loki_grafana.png](../images/loki_grafana.png)
+![Falco Talon notifications explored in Grafana, queried from Loki](../images/loki_grafana.png)
 
-## Elasticsearch
+## `elasticsearch`
 
 ### Parameters
 
 |         Setting         |    Default    |                                    Description                                    |
 | ----------------------- | ------------- | --------------------------------------------------------------------------------- |
-| `host_port`             | n/a           | http://{domain or ip}:{port}                                                      |
+| `url`                   | n/a           | (*required*) `http://{domain or ip}:{port}`                                       |
 | `user`                  | n/a           | User                                                                              |
 | `password`              | n/a           | Password                                                                          |
 | `index`                 | `falco-talon` | Elasticsearch index                                                               |
 | `suffix`                | `daily`       | Date suffix for index rotation : `daily` (default), `monthly`, `annually`, `none` |
-| `create_index_template` | `true`        | Create the index template at the init if it doesn't exist                         |
+| `create_index_template` | `true`        | Create the index template at startup if it does not exist                         |
 | `number_of_shards`      | `3`           | Number of shards for the index  (if `create_index_template` is `true`)            |
 | `number_of_replicas`    | `3`           | Number of replicas for the index (if `create_index_template` is `true`)           |
 | `custom_headers`        | n/a           | Custom HTTP Headers                                                               |
@@ -163,11 +163,11 @@ notifiers:
 
 |   Setting   | Default |              Description              |
 | ----------- | ------- | ------------------------------------- |
-| `host_port` | n/a     | Host:Port of SMTP server              |
+| `host_port` | n/a     | (*required*) Host:Port of SMTP server              |
 | `user`      | n/a     | User for SMTP                         |
 | `password`  | n/a     | Password for SMTP                     |
-| `from`      | n/a     | From                                  |
-| `to`        | n/a     | To (comma separated list of adresses) |
+| `from`      | n/a     | (*required*) From                                  |
+| `to`        | n/a     | (*required*) To (comma-separated list of addresses) |
 | `format`    | `html`  | Format of the email (`text`, `html`)  |
 | `tls`       | `false` | Use TLS connection                    |
 
@@ -189,11 +189,11 @@ notifiers:
 
 with `format: html`:
 
-![./images/smtp_html.png](../images/smtp_html.png)
+![An HTML email reporting the action, with the fields laid out in a table](../images/smtp_html.png)
 
 with `format: text`:
 
-![images/smtp_text.png](../images/smtp_text.png)
+![The same notification as a plain text email](../images/smtp_text.png)
 
 ## `webhook`
 
@@ -203,7 +203,7 @@ with `format: text`:
 | ---------------- | --------------------------------- | ------------------- |
 | `url`            | n/a                               | URL                 |
 | `http_method`    | `POST`                            | HTTP Method         |
-| `user_agent`     | `Falco-Talon`                     | User Agent          |
+| `user_agent`     | `falco-talon`                     | User Agent          |
 | `content_type`   | `application/json; charset=utf-8` | Content Type        |
 | `custom_headers` | n/a                               | Custom HTTP Headers |
 

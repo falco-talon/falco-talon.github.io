@@ -14,3 +14,222 @@
     background-color: var(--td-pre-bg);
   }
 }
+
+// Diagrams
+//
+// The SVGs under assets/diagrams are inlined by the `diagram` shortcode so
+// they can read these variables and follow the light/dark mode, instead of
+// baking their colors in.
+// Palette taken from the Falco brand guidelines, adjusted for contrast:
+// teal #00aec7, blue-gray #165c7d, orange #ff5c39, emerald #009b77.
+// https://github.com/falcosecurity/falco/blob/master/brand/README.md
+:root {
+  --d-surface: #ffffff;
+  --d-surface-alt: #f1f5f9;
+  --d-stroke: #8d9aa5;
+  --d-text: #1b2a33;
+  --d-text-muted: #53565a;
+  --d-falco: #00758a;
+  --d-falco-bg: #d5f1f6;
+  --d-talon: #165c7d;
+  --d-talon-bg: #d8e8f1;
+  --d-threat: #b23a1c;
+  --d-threat-bg: #ffe3da;
+  --d-ok: #00765a;
+  --d-ok-bg: #d4f2e8;
+}
+
+[data-bs-theme='dark'] {
+  --d-surface: #0d1b22;
+  --d-surface-alt: #15262f;
+  --d-stroke: #5d7582;
+  --d-text: #e3ebef;
+  --d-text-muted: #9fb1bb;
+  --d-falco: #41cfe3;
+  --d-falco-bg: #06414c;
+  --d-talon: #7cc0e3;
+  --d-talon-bg: #10384f;
+  --d-threat: #ff9470;
+  --d-threat-bg: #5a2415;
+  --d-ok: #3fcfa6;
+  --d-ok-bg: #064036;
+}
+
+.td-diagram {
+  margin: 2rem 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+
+  // Below this width the labels would shrink to a few pixels: let the
+  // diagram keep a readable size and scroll horizontally instead.
+  @media (max-width: 36rem) {
+    overflow-x: auto;
+
+    svg {
+      min-width: 30rem;
+    }
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--bs-secondary-color);
+  }
+
+  // Shared primitives used by every diagram.
+  .d-box {
+    fill: var(--d-surface-alt);
+    stroke: var(--d-stroke);
+    stroke-width: 1.5;
+  }
+  .d-box-falco {
+    fill: var(--d-falco-bg);
+    stroke: var(--d-falco);
+    stroke-width: 1.5;
+  }
+  .d-box-talon {
+    fill: var(--d-talon-bg);
+    stroke: var(--d-talon);
+    stroke-width: 2;
+  }
+  .d-box-threat {
+    fill: var(--d-threat-bg);
+    stroke: var(--d-threat);
+    stroke-width: 1.5;
+  }
+  .d-box-ok {
+    fill: var(--d-ok-bg);
+    stroke: var(--d-ok);
+    stroke-width: 1.5;
+  }
+  .d-title {
+    fill: var(--d-text);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .d-label {
+    fill: var(--d-text);
+    font-size: 13px;
+  }
+  .d-muted {
+    fill: var(--d-text-muted);
+    font-size: 12px;
+  }
+  .d-mono {
+    fill: var(--d-text);
+    font-size: 12px;
+    font-family: var(--bs-font-monospace), monospace;
+  }
+  .d-arrow {
+    fill: none;
+    stroke: var(--d-stroke);
+    stroke-width: 1.75;
+  }
+  .d-arrow-strong {
+    fill: none;
+    stroke: var(--d-talon);
+    stroke-width: 2;
+  }
+  .d-arrow-head {
+    fill: var(--d-stroke);
+  }
+  .d-arrow-head-strong {
+    fill: var(--d-talon);
+  }
+  .d-dashed {
+    fill: none;
+    stroke: var(--d-stroke);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+  .d-zone {
+    fill: none;
+    stroke: var(--d-stroke);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 4;
+    opacity: 0.8;
+  }
+}
+
+// Project logos
+//
+// The Falco logo is Apache-2.0 and free to use for the project; the
+// Kubernetes logo is used to state compatibility, under the Linux Foundation
+// trademark guidelines. See static/images/brand/README.md.
+.td-ecosystem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  opacity: 0.92;
+
+  span {
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+  }
+
+  &__sep {
+    opacity: 0.45;
+    padding: 0 0.35rem;
+  }
+
+  &__falco {
+    height: 2.5rem;
+    width: auto;
+  }
+
+  &__k8s {
+    height: 1.9rem;
+    width: auto;
+  }
+}
+
+.td-brand-mark {
+  height: 5rem;
+  width: auto;
+
+  &--falco {
+    height: 4.2rem;
+  }
+}
+
+// Tables inside the home page blocks
+//
+// blocks/section centres the text, but a table is a block element: it keeps
+// its auto width and sticks to the left. Centre the box, and keep the cells
+// left-aligned, which is what makes a table readable.
+// Docsy sets `.td-box table:not(.td-initial) { display: block }` so tables can
+// scroll on narrow screens. A block of automatic width fills its parent, so
+// `margin: auto` has nothing to centre. Match that selector, otherwise the
+// rule below loses on specificity, and restore `display: table` from lg up,
+// where there is room for the table to take its natural width.
+.td-box table:not(.td-initial) {
+  max-width: 100%;
+  margin-inline: auto;
+
+  @include media-breakpoint-up(lg) {
+    display: table;
+    width: auto;
+  }
+
+  th,
+  td {
+    text-align: left;
+  }
+}
+
+// Falco's official tagline, shown under its logo
+.td-tagline {
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+}
