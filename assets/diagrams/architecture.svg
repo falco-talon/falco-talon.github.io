@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="diag-arch-title diag-arch-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -46 900 376" role="img" aria-labelledby="diag-arch-title diag-arch-desc">
   <title id="diag-arch-title">Falco Talon between Falco and the cluster</title>
   <desc id="diag-arch-desc">Falco detects a threat and emits an event. Falco Talon matches it against its rules, runs actions on Kubernetes or a cloud provider, stores artifacts in an object store and reports the result to notifiers.</desc>
 
@@ -59,6 +59,6 @@
   <path d="M 512 196 C 548 196, 548 284, 572 284" class="d-dashed" marker-end="url(#arrow)"/>
 
   <!-- Feedback loop -->
-  <path d="M 576 58 C 520 6, 76 6, 76 128" class="d-dashed" marker-end="url(#arrow)"/>
-  <text x="330" y="22" text-anchor="middle" class="d-muted">the response is applied to the workload</text>
+  <path d="M 733 22 C 733 -30, 76 -30, 76 128" class="d-dashed" marker-end="url(#arrow)"/>
+  <text x="404" y="-34" text-anchor="middle" class="d-muted">the response is applied to the workload</text>
 </svg>

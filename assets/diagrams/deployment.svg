@@ -78,7 +78,7 @@
   <path d="M 440 264 L 440 248" class="d-dashed" marker-end="url(#dep-arrow)"/>
   <path d="M 336 264 L 336 248" class="d-dashed" marker-end="url(#dep-arrow)"/>
 
-  <path d="M 610 137 L 646 137" class="d-arrow" marker-end="url(#dep-arrow)"/>
+  <path d="M 420 104 C 420 62, 748 62, 748 104" class="d-arrow" marker-end="url(#dep-arrow)"/>
   <path d="M 490 200 C 580 214, 600 205, 646 205" class="d-arrow" marker-end="url(#dep-arrow)"/>
   <path d="M 490 224 C 590 252, 600 275, 646 275" class="d-dashed" marker-end="url(#dep-arrow)"/>
 </svg>

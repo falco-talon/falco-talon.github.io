@@ -51,7 +51,7 @@
   <text x="362" y="264" text-anchor="middle" class="d-muted">replicas forward their events to the leader</text>
 
   <!-- All three replicas take part in the lease -->
-  <path d="M 352 80 C 376 80, 376 136, 392 136" class="d-dashed" marker-end="url(#dd-arrow)"/>
+  <path d="M 352 72 C 376 72, 376 136, 392 136" class="d-dashed" marker-end="url(#dd-arrow)"/>
   <path d="M 320 149 L 392 149" class="d-dashed" marker-end="url(#dd-arrow)"/>
   <path d="M 320 214 C 376 214, 376 162, 392 162" class="d-dashed" marker-end="url(#dd-arrow)"/>
 
@@ -60,12 +60,12 @@
   <text x="340" y="32" text-anchor="middle" class="d-muted">elects</text>
 
   <!-- Outcome -->
-  <path d="M 352 58 L 586 58" class="d-arrow-strong" marker-end="url(#dd-arrow-strong)"/>
-  <rect x="590" y="32" width="140" height="52" rx="8" class="d-box-ok"/>
-  <text x="660" y="56" text-anchor="middle" class="d-label">One action</text>
-  <text x="660" y="74" text-anchor="middle" class="d-muted">run once</text>
+  <path d="M 352 54 L 586 54" class="d-arrow-strong" marker-end="url(#dd-arrow-strong)"/>
+  <rect x="590" y="28" width="140" height="52" rx="8" class="d-box-ok"/>
+  <text x="660" y="52" text-anchor="middle" class="d-label">One action</text>
+  <text x="660" y="70" text-anchor="middle" class="d-muted">run once</text>
 
-  <path d="M 352 92 C 556 92, 556 226, 586 226" class="d-dashed" marker-end="url(#dd-arrow)"/>
+  <path d="M 352 90 C 556 90, 556 226, 586 226" class="d-dashed" marker-end="url(#dd-arrow)"/>
   <rect x="590" y="200" width="140" height="52" rx="8" class="d-box"/>
   <text x="660" y="224" text-anchor="middle" class="d-label">Duplicates</text>
   <text x="660" y="242" text-anchor="middle" class="d-muted">discarded</text>
