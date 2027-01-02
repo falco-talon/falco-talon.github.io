@@ -1,8 +1,6 @@
 ---
 title: Installation in k8s with Helm
 description: How to install Falco Talon in Kubernetes with Helm
-categories: [Examples]
-tags: [test, sample, docs]
 ---
 
 ## Helm

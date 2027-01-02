@@ -1,8 +1,6 @@
 ---
 title: Traces
 description: Traces
-categories: [Examples]
-tags: [test, sample, docs]
 ---
 
 Falco Talon can export traces which are very useful to have observability over its performed actions.

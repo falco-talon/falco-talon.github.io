@@ -61,9 +61,9 @@ See [here](/docs/rules/#action) to know more.
 It defines what the action will do.
 
 For example:
-- [kubernetes:terminate](https://falco-talon.github.io/docs/actionners/list/#kubernetesterminate)
-- [kubernetes:networkpolicy](https://falco-talon.github.io/docs/actionners/list/#kubernetesnetworkpolicy)
-- [kubernetes:script](https://falco-talon.github.io/docs/actionners/list/#kubernetesscript)
+- [kubernetes:terminate](/docs/actionners/list/#kubernetesterminate)
+- [kubernetes:networkpolicy](/docs/actionners/list/#kubernetesnetworkpolicy)
+- [kubernetes:script](/docs/actionners/list/#kubernetesscript)
 
 See [here](/docs/actionners) to know more.
 

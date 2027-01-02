@@ -55,7 +55,7 @@ The match for the rule can be based on the:
 
 #### What is it *not yet* good for?
 
-See this [issue on Github](https://github.com/Issif/falco-talon/issues/136) to know more about the upcoming features.
+See this [issue on Github](https://github.com/falcosecurity/falco-talon/issues/136) to know more about the upcoming features.
 
 ## Where should I go next?
 

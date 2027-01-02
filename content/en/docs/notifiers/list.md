@@ -78,7 +78,7 @@ type: Normal
 | `webhook_url` | n/a                                                                               | Webhook URL                |         |
 | `icon`        | `https://upload.wikimedia.org/wikipedia/commons/2/26/Circaetus_gallicus_claw.jpg` | Avatar for messages        |         |
 | `username`    | `Falco Talon`                                                                     | Username for messages      |         |
-| `footer`      | `https://github.com/Issif/falco-talon`                                            | Footer for messages        |         |
+| `footer`      | `https://github.com/falcosecurity/falco-talon`                                            | Footer for messages        |         |
 | `format`      | `long`                                                                            | Format for messages (`long | short`) |
 
 ### Example
@@ -89,7 +89,7 @@ notifiers:
     webhook_url: "https://hooks.slack.com/services/XXXX"
     icon: "https://upload.wikimedia.org/wikipedia/commons/2/26/Circaetus_gallicus_claw.jpg"
     username: "Falco Talon"
-    footer: "https://github.com/Falco-Talon/falco-talon"
+    footer: "https://github.com/falcosecurity/falco-talon"
     format: long
 ```
 

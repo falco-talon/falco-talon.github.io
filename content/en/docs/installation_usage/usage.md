@@ -1,8 +1,6 @@
 ---
 title: Usage
 description: How to use Falco Talon
-categories: [Examples, Placeholders]
-tags: [test, docs]
 weight: 3
 ---
 

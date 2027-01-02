@@ -6,7 +6,7 @@ title: Falco Talon
 <a class="btn btn-lg btn-primary me-3 mb-4" href="/docs/">
   Documentation <i class="fas fa-arrow-alt-circle-right ms-2"></i>
 </a>
-<a class="btn btn-lg btn-secondary me-3 mb-4" href="https://github.com/issif/falco-talon">
+<a class="btn btn-lg btn-secondary me-3 mb-4" href="https://github.com/falcosecurity/falco-talon">
   Contribute <i class="fab fa-github ms-2 "></i>
 </a>
 
@@ -31,8 +31,8 @@ It allows you to run series of actions following the name, the priority, the tag
 The Falco maintainers are all on Slack! Join us to get help or just chat!
 {{% /blocks/feature %}}
 
-{{% blocks/feature icon="fab fa-github" title="Contributions welcome!" url="https://github.com/Falco-Talon/falco-talon" %}}
-We do a [Pull Request](https://github.com/Falco-Talon/falco-talon/pulls) contributions workflow on **GitHub**. New users are always welcome!
+{{% blocks/feature icon="fab fa-github" title="Contributions welcome!" url="https://github.com/falcosecurity/falco-talon" %}}
+We do a [Pull Request](https://github.com/falcosecurity/falco-talon/pulls) contributions workflow on **GitHub**. New users are always welcome!
 {{% /blocks/feature %}}
 
 {{% blocks/feature icon="fab fa-twitter" title="Follow us on Twitter!" url="https://twitter.com/falco_org" %}}
