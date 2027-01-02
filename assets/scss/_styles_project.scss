@@ -14,3 +14,133 @@
     background-color: var(--td-pre-bg);
   }
 }
+
+// Diagrams
+//
+// The SVGs under assets/diagrams are inlined by the `diagram` shortcode so
+// they can read these variables and follow the light/dark mode, instead of
+// baking their colors in.
+:root {
+  --d-surface: #ffffff;
+  --d-surface-alt: #f1f5f9;
+  --d-stroke: #94a3b8;
+  --d-text: #1e293b;
+  --d-text-muted: #64748b;
+  --d-falco: #0f766e;
+  --d-falco-bg: #ccfbf1;
+  --d-talon: #1d4ed8;
+  --d-talon-bg: #dbeafe;
+  --d-threat: #b91c1c;
+  --d-threat-bg: #fee2e2;
+  --d-ok: #15803d;
+  --d-ok-bg: #dcfce7;
+}
+
+[data-bs-theme='dark'] {
+  --d-surface: #111827;
+  --d-surface-alt: #1f2937;
+  --d-stroke: #64748b;
+  --d-text: #e5e7eb;
+  --d-text-muted: #9ca3af;
+  --d-falco: #5eead4;
+  --d-falco-bg: #134e4a;
+  --d-talon: #93c5fd;
+  --d-talon-bg: #1e3a8a;
+  --d-threat: #fca5a5;
+  --d-threat-bg: #7f1d1d;
+  --d-ok: #86efac;
+  --d-ok-bg: #14532d;
+}
+
+.td-diagram {
+  margin: 2rem 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--bs-secondary-color);
+  }
+
+  // Shared primitives used by every diagram.
+  .d-box {
+    fill: var(--d-surface-alt);
+    stroke: var(--d-stroke);
+    stroke-width: 1.5;
+  }
+  .d-box-falco {
+    fill: var(--d-falco-bg);
+    stroke: var(--d-falco);
+    stroke-width: 1.5;
+  }
+  .d-box-talon {
+    fill: var(--d-talon-bg);
+    stroke: var(--d-talon);
+    stroke-width: 2;
+  }
+  .d-box-threat {
+    fill: var(--d-threat-bg);
+    stroke: var(--d-threat);
+    stroke-width: 1.5;
+  }
+  .d-box-ok {
+    fill: var(--d-ok-bg);
+    stroke: var(--d-ok);
+    stroke-width: 1.5;
+  }
+  .d-title {
+    fill: var(--d-text);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .d-label {
+    fill: var(--d-text);
+    font-size: 13px;
+  }
+  .d-muted {
+    fill: var(--d-text-muted);
+    font-size: 12px;
+  }
+  .d-mono {
+    fill: var(--d-text);
+    font-size: 12px;
+    font-family: var(--bs-font-monospace), monospace;
+  }
+  .d-arrow {
+    fill: none;
+    stroke: var(--d-stroke);
+    stroke-width: 1.75;
+  }
+  .d-arrow-strong {
+    fill: none;
+    stroke: var(--d-talon);
+    stroke-width: 2;
+  }
+  .d-arrow-head {
+    fill: var(--d-stroke);
+  }
+  .d-arrow-head-strong {
+    fill: var(--d-talon);
+  }
+  .d-dashed {
+    fill: none;
+    stroke: var(--d-stroke);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+  .d-zone {
+    fill: none;
+    stroke: var(--d-stroke);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 4;
+    opacity: 0.8;
+  }
+}

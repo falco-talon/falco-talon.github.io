@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 300" role="img" aria-labelledby="diag-dedup-title diag-dedup-desc">
+  <title id="diag-dedup-title">Deduplication across several replicas</title>
+  <desc id="diag-dedup-desc">Each Falco Talon replica receives events. A Kubernetes lease elects a leader, which aggregates the events of every replica, discards the duplicates and decides which ones lead to actions.</desc>
+
+  <defs>
+    <marker id="dd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head"/>
+    </marker>
+    <marker id="dd-arrow-strong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head-strong"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="14" width="126" height="44" rx="8" class="d-box-falco"/>
+  <text x="71" y="42" text-anchor="middle" class="d-label">Falco event</text>
+  <rect x="8" y="74" width="126" height="44" rx="8" class="d-box-falco"/>
+  <text x="71" y="102" text-anchor="middle" class="d-label">same event</text>
+  <rect x="8" y="134" width="126" height="44" rx="8" class="d-box-falco"/>
+  <text x="71" y="162" text-anchor="middle" class="d-label">same event</text>
+
+  <text x="71" y="200" text-anchor="middle" class="d-muted">one origin action,</text>
+  <text x="71" y="216" text-anchor="middle" class="d-muted">several events</text>
+
+  <!-- Cluster zone -->
+  <rect x="182" y="8" width="360" height="280" rx="12" class="d-zone"/>
+  <text x="198" y="30" class="d-muted">Kubernetes cluster</text>
+
+  <rect x="206" y="44" width="142" height="50" rx="8" class="d-box-talon"/>
+  <text x="277" y="68" text-anchor="middle" class="d-label">Talon replica 1</text>
+  <text x="277" y="85" text-anchor="middle" class="d-muted">leader</text>
+
+  <rect x="206" y="112" width="142" height="50" rx="8" class="d-box"/>
+  <text x="277" y="143" text-anchor="middle" class="d-label">Talon replica 2</text>
+
+  <rect x="206" y="180" width="142" height="50" rx="8" class="d-box"/>
+  <text x="277" y="211" text-anchor="middle" class="d-label">Talon replica 3</text>
+
+  <rect x="396" y="112" width="126" height="50" rx="8" class="d-box"/>
+  <text x="459" y="136" text-anchor="middle" class="d-label">Lease</text>
+  <text x="459" y="153" text-anchor="middle" class="d-muted">elects the leader</text>
+
+  <path d="M 138 36 C 170 36, 176 60, 202 64" class="d-arrow" marker-end="url(#dd-arrow)"/>
+  <path d="M 138 96 L 202 130" class="d-arrow" marker-end="url(#dd-arrow)"/>
+  <path d="M 138 156 C 170 156, 176 196, 202 200" class="d-arrow" marker-end="url(#dd-arrow)"/>
+
+  <path d="M 352 130 L 392 134" class="d-dashed" marker-end="url(#dd-arrow)"/>
+  <path d="M 396 126 C 370 96, 330 96, 310 98" class="d-dashed" marker-end="url(#dd-arrow)"/>
+
+  <path d="M 277 108 L 277 98" class="d-arrow-strong" marker-end="url(#dd-arrow-strong)"/>
+  <path d="M 277 176 C 277 150, 300 120, 306 104" class="d-arrow-strong" marker-end="url(#dd-arrow-strong)"/>
+  <text x="344" y="248" text-anchor="middle" class="d-muted">replicas forward their events to the leader</text>
+
+  <path d="M 352 62 L 586 62" class="d-arrow-strong" marker-end="url(#dd-arrow-strong)"/>
+  <rect x="590" y="36" width="140" height="52" rx="8" class="d-box-ok"/>
+  <text x="660" y="60" text-anchor="middle" class="d-label">One action</text>
+  <text x="660" y="78" text-anchor="middle" class="d-muted">run once</text>
+
+  <path d="M 352 78 C 480 78, 520 150, 586 150" class="d-dashed" marker-end="url(#dd-arrow)"/>
+  <rect x="590" y="124" width="140" height="52" rx="8" class="d-box"/>
+  <text x="660" y="148" text-anchor="middle" class="d-label">Duplicates</text>
+  <text x="660" y="166" text-anchor="middle" class="d-muted">discarded</text>
+</svg>

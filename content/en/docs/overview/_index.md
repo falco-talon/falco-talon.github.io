@@ -14,7 +14,7 @@ Falco Talon is an [incubating](https://github.com/falcosecurity/evolution/blob/m
 
 It is the missing half of runtime security: Falco tells you that a shell was opened inside a container, Falco Talon is what terminates that pod, labels it for forensics, collects its logs to an S3 bucket and reports the result to Slack, without you writing a single line of code.
 
-![How Falco Talon fits between Falco and your cluster](/images/talon-architecture.svg)
+{{< diagram src="architecture.svg" caption="Falco detects, Falco Talon responds: the event is matched against your rules, the actions run, the artifacts and results are shipped out." >}}
 
 ## Why we created Falco Talon
 

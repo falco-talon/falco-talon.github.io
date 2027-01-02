@@ -8,7 +8,7 @@ description: Understand the concepts of Falco Talon
 
 `Falco Talon` receives its `events` from [`Falco`](https://falco.org) directly, or through [`Falcosidekick`](https://github.com/falcosecurity/falcosidekick) when you already fan your events out to several destinations:
 
-![The two ways Falco Talon can receive events](/images/talon-event-sources.svg)
+{{< diagram src="event-sources.svg" caption="Falco can post its events to Falco Talon directly, or through Falcosidekick when they are already fanned out." >}}
 
 Both are plain HTTP: Falco Talon exposes an endpoint, and whoever sends the event `POST`s a JSON payload to it. See [Sources](/docs/installation_usage/sources/) for how to configure each of them.
 
@@ -16,7 +16,7 @@ Both are plain HTTP: Falco Talon exposes an endpoint, and whoever sends the even
 
 Once an event reaches Falco Talon, it always goes through the same pipeline:
 
-![From the Falco event to the actions, notifications and outputs](/images/talon-event-pipeline.svg)
+{{< diagram src="event-pipeline.svg" caption="Every event goes through the same five steps." >}}
 
 1. **Decode.** The JSON payload sent by Falco is parsed into an event.
 2. **Deduplicate.** Events repeating the same origin action are discarded, see [Deduplication](#deduplication) below.
@@ -84,6 +84,6 @@ See [Contexts](/docs/actionners/contexts/) to know more.
 
 It also works when several replicas of `Falco Talon` run in the same cluster: a [lease](https://kubernetes.io/docs/concepts/architecture/leases/) is used to elect a leader that aggregates the events coming from all the other replicas. If the leader disappears, a new one is elected automatically.
 
-![Deduplication across several replicas with a Kubernetes lease](/images/talon-deduplication.svg)
+{{< diagram src="deduplication.svg" caption="With several replicas, a lease elects the leader that aggregates and deduplicates the events." >}}
 
 See [Configuration](/docs/configuration/) for the related settings.

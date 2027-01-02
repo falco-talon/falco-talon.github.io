@@ -15,7 +15,7 @@ Multiple rules files can be used by repeating the `-r` flag: the first file is o
 If the setting `watch_rules` is set to `true`, `Falco Talon` watches the rules files and hot reloads them when they change.
 {{% /alert %}}
 
-![How a rule maps an event to its actions](/images/talon-rule-anatomy.svg)
+{{< diagram src="rule-anatomy.svg" caption="A rule is a match section and a list of actions run in sequence." >}}
 
 
 ## Syntax
