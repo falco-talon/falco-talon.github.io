@@ -70,15 +70,15 @@
   <text x="748" y="290" text-anchor="middle" class="d-mono">prometheus · otel</text>
 
   <!-- Flows -->
-  <path d="M 230 126 C 260 126, 262 150, 286 154" class="d-arrow-strong" marker-end="url(#dep-arrow-strong)"/>
-  <path d="M 230 262 C 262 262, 262 190, 286 182" class="d-arrow-strong" marker-end="url(#dep-arrow-strong)"/>
+  <path d="M 230 126 C 260 126, 262 154, 286 154" class="d-arrow-strong" marker-end="url(#dep-arrow-strong)"/>
+  <path d="M 230 262 C 262 262, 262 182, 286 182" class="d-arrow-strong" marker-end="url(#dep-arrow-strong)"/>
   <text x="258" y="108" text-anchor="middle" class="d-muted">events</text>
 
   <path d="M 490 164 L 506 164" class="d-arrow-strong" marker-end="url(#dep-arrow-strong)"/>
   <path d="M 440 264 L 440 248" class="d-dashed" marker-end="url(#dep-arrow)"/>
-  <path d="M 336 264 L 350 248" class="d-dashed" marker-end="url(#dep-arrow)"/>
+  <path d="M 336 264 L 336 248" class="d-dashed" marker-end="url(#dep-arrow)"/>
 
-  <path d="M 610 140 L 646 135" class="d-arrow" marker-end="url(#dep-arrow)"/>
+  <path d="M 610 137 L 646 137" class="d-arrow" marker-end="url(#dep-arrow)"/>
   <path d="M 490 200 C 580 214, 600 205, 646 205" class="d-arrow" marker-end="url(#dep-arrow)"/>
   <path d="M 490 224 C 590 252, 600 275, 646 275" class="d-dashed" marker-end="url(#dep-arrow)"/>
 </svg>

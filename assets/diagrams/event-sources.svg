@@ -37,7 +37,7 @@
   <rect x="390" y="166" width="150" height="54" rx="8" class="d-box-talon"/>
   <text x="465" y="199" text-anchor="middle" class="d-title">Falco Talon</text>
 
-  <path d="M 265 162 C 265 130, 600 140, 610 160" class="d-dashed" marker-end="url(#src-arrow)"/>
+  <path d="M 265 162 C 265 120, 653 112, 653 160" class="d-dashed" marker-end="url(#src-arrow)"/>
   <rect x="566" y="166" width="174" height="54" rx="8" class="d-box"/>
   <text x="653" y="193" text-anchor="middle" class="d-label">Other destinations</text>
   <text x="653" y="210" text-anchor="middle" class="d-muted">Elasticsearch, Slack, …</text>

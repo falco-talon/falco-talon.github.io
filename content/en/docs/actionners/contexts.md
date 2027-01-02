@@ -58,7 +58,7 @@ Exposing this information as environment variables is what lets you use it as to
 Its presence in the `context` section of the JSON payload is what makes it available to actionners relying on third parties, such as `aws:lambda`.
 {{% /alert %}}
 
-### Falco
+## Falco
 
 The environment variables coming from `Falco` are:
 - `PRIORITY`: the priority of the Falco event
@@ -70,7 +70,7 @@ The environment variables coming from `Falco` are:
   - `fd.name` becomes `FD_NAME`
   - `proc.args[0]` becomes `PROC_ARGS_0`
 
-### Falco Talon
+## Falco Talon
 
 The environment variables coming from `Falco Talon` are:
 - `FALCO_TALON_RULE`: the name of the Falco Talon rule that matches
@@ -84,9 +84,9 @@ The environment variables coming from `Falco Talon` are:
 
 On top of these, some `actionners` accept extra sources of information.
 
-### Other sources (optional)
+## Other sources (optional)
 
-#### AWS
+### AWS
 
 For injecting some information retrieved from AWS IMDS, use the source: `aws` (lower case).
 
@@ -104,7 +104,7 @@ As env vars:
   - `AWS_INSTANCE_PROFILE_ID`
   - `AWS_REGION`
 
-#### k8snode
+### k8snode
 
 For injecting some information retrieved from the node, use the source: `k8snode`.
 

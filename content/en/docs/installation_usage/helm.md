@@ -15,7 +15,7 @@ The Helm chart is available in the official [`falcosecurity/charts`](https://git
 If your `values.yaml` contains `watchRules: true`, the `Falco Talon` pods detect the changes in the rules and reload them without restarting.
 {{% /alert %}}
 
-### Install
+## Install
 
 To install Falco Talon, first add the chart repository:
 ```shell
@@ -38,7 +38,7 @@ Check that the pods are running:
 kubectl get pods -n <namespace> | grep falco-talon
 ```
 
-### Installing as a Falco sub-dependency
+## Install as a Falco sub-chart
 
 To install Falco Talon as a Falco sub-chart, the way Falcosidekick is installed, set this in the Falco **values.yaml**:
 ```yaml

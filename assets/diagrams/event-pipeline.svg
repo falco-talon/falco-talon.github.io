@@ -59,7 +59,7 @@
   <path d="M 540 105 L 562 105" class="d-arrow-strong" marker-end="url(#pipe-arrow-strong)"/>
 
   <path d="M 698 92 C 712 92, 708 47, 720 47" class="d-arrow-strong" marker-end="url(#pipe-arrow-strong)"/>
-  <path d="M 698 110 L 720 112" class="d-arrow" marker-end="url(#pipe-arrow)"/>
+  <path d="M 698 111 L 720 111" class="d-arrow" marker-end="url(#pipe-arrow)"/>
   <path d="M 698 130 C 712 130, 708 179, 720 179" class="d-arrow" marker-end="url(#pipe-arrow)"/>
 
   <!-- Drop paths -->
