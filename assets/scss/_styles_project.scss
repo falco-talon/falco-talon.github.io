@@ -207,8 +207,13 @@
 // its auto width and sticks to the left. Centre the box, and keep the cells
 // left-aligned, which is what makes a table readable.
 .td-box table {
-  margin-left: auto;
-  margin-right: auto;
+  // Docsy makes tables `display: block` so they can scroll on narrow screens
+  // (.td-table in td/_table.scss). A block of automatic width fills its
+  // parent, so `margin: auto` centres nothing: size the box to its content
+  // first, then centre it.
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
 
   th,
   td {
