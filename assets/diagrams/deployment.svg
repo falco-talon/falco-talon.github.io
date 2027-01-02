@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" role="img" aria-labelledby="diag-dep-title diag-dep-desc">
+  <title id="diag-dep-title">Falco Talon deployed in a Kubernetes cluster</title>
+  <desc id="diag-dep-desc">Falco runs as a DaemonSet on every node and sends its events to the Falco Talon deployment, which uses a ServiceAccount to act on the Kubernetes API and reaches external services for its outputs and notifications.</desc>
+
+  <defs>
+    <marker id="dep-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head"/>
+    </marker>
+    <marker id="dep-arrow-strong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="d-arrow-head-strong"/>
+    </marker>
+  </defs>
+
+  <!-- Cluster boundary -->
+  <rect x="8" y="30" width="612" height="382" rx="14" class="d-zone"/>
+  <text x="26" y="54" class="d-muted">Kubernetes cluster</text>
+
+  <!-- Nodes -->
+  <rect x="26" y="70" width="200" height="120" rx="10" class="d-box"/>
+  <text x="42" y="94" class="d-label">Node 1</text>
+  <rect x="42" y="108" width="168" height="34" rx="7" class="d-box-falco"/>
+  <text x="126" y="130" text-anchor="middle" class="d-mono">falco (DaemonSet)</text>
+  <rect x="42" y="150" width="168" height="28" rx="7" class="d-box"/>
+  <text x="126" y="169" text-anchor="middle" class="d-muted">workloads</text>
+
+  <rect x="26" y="206" width="200" height="120" rx="10" class="d-box"/>
+  <text x="42" y="230" class="d-label">Node 2</text>
+  <rect x="42" y="244" width="168" height="34" rx="7" class="d-box-falco"/>
+  <text x="126" y="266" text-anchor="middle" class="d-mono">falco (DaemonSet)</text>
+  <rect x="42" y="286" width="168" height="28" rx="7" class="d-box"/>
+  <text x="126" y="305" text-anchor="middle" class="d-muted">workloads</text>
+
+  <!-- Talon deployment -->
+  <rect x="290" y="108" width="196" height="136" rx="10" class="d-box-talon"/>
+  <text x="388" y="132" text-anchor="middle" class="d-title">falco-talon</text>
+  <text x="388" y="150" text-anchor="middle" class="d-muted">Deployment, 2 replicas</text>
+  <rect x="306" y="162" width="78" height="30" rx="6" class="d-box"/>
+  <text x="345" y="182" text-anchor="middle" class="d-mono">replica 1</text>
+  <rect x="392" y="162" width="78" height="30" rx="6" class="d-box"/>
+  <text x="431" y="182" text-anchor="middle" class="d-mono">replica 2</text>
+  <text x="388" y="212" text-anchor="middle" class="d-mono">Service :2803</text>
+  <text x="388" y="232" text-anchor="middle" class="d-muted">/ · /healthz · /metrics</text>
+
+  <!-- Lease + RBAC -->
+  <rect x="290" y="268" width="92" height="58" rx="8" class="d-box"/>
+  <text x="336" y="292" text-anchor="middle" class="d-label">Lease</text>
+  <text x="336" y="310" text-anchor="middle" class="d-muted">leader</text>
+
+  <rect x="394" y="268" width="92" height="58" rx="8" class="d-box"/>
+  <text x="440" y="292" text-anchor="middle" class="d-label">RBAC</text>
+  <text x="440" y="310" text-anchor="middle" class="d-muted">ServiceAccount</text>
+
+  <!-- API server -->
+  <rect x="510" y="108" width="96" height="136" rx="10" class="d-box-ok"/>
+  <text x="558" y="160" text-anchor="middle" class="d-label">Kubernetes</text>
+  <text x="558" y="178" text-anchor="middle" class="d-label">API</text>
+  <text x="558" y="200" text-anchor="middle" class="d-muted">the actions</text>
+
+  <!-- External -->
+  <rect x="650" y="108" width="196" height="54" rx="8" class="d-box"/>
+  <text x="748" y="132" text-anchor="middle" class="d-label">Object store</text>
+  <text x="748" y="150" text-anchor="middle" class="d-mono">S3 · GCS · MinIO</text>
+
+  <rect x="650" y="178" width="196" height="54" rx="8" class="d-box"/>
+  <text x="748" y="202" text-anchor="middle" class="d-label">Notifiers</text>
+  <text x="748" y="220" text-anchor="middle" class="d-mono">slack · smtp · loki</text>
+
+  <rect x="650" y="248" width="196" height="54" rx="8" class="d-box"/>
+  <text x="748" y="272" text-anchor="middle" class="d-label">Observability</text>
+  <text x="748" y="290" text-anchor="middle" class="d-mono">prometheus · otel</text>
+
+  <!-- Flows -->
+  <path d="M 230 126 C 260 126, 262 150, 286 154" class="d-arrow-strong" marker-end="url(#dep-arrow-strong)"/>
+  <path d="M 230 262 C 262 262, 262 190, 286 182" class="d-arrow-strong" marker-end="url(#dep-arrow-strong)"/>
+  <text x="258" y="108" text-anchor="middle" class="d-muted">events</text>
+
+  <path d="M 490 164 L 506 164" class="d-arrow-strong" marker-end="url(#dep-arrow-strong)"/>
+  <path d="M 440 264 L 440 248" class="d-dashed" marker-end="url(#dep-arrow)"/>
+  <path d="M 336 264 L 350 248" class="d-dashed" marker-end="url(#dep-arrow)"/>
+
+  <path d="M 610 140 L 646 135" class="d-arrow" marker-end="url(#dep-arrow)"/>
+  <path d="M 490 200 C 580 214, 600 205, 646 205" class="d-arrow" marker-end="url(#dep-arrow)"/>
+  <path d="M 490 224 C 590 252, 600 275, 646 275" class="d-dashed" marker-end="url(#dep-arrow)"/>
+</svg>
