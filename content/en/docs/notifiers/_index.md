@@ -1,8 +1,8 @@
 ---
 title: Notifiers
-weight: 5
+weight: 7
 description: >
-  Notifiers are the built-it outputs to forward the result of the Falco Talon actions
+  Notifiers are the built-in destinations where Falco Talon reports what it did
 ---
 
 The `Notifiers` define which outputs to notify with the result of the actions.

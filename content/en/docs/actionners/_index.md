@@ -1,13 +1,13 @@
 ---
 title: Actionners
-weight: 5
+weight: 6
 description: >
-  Actionners are the built-it actions to react to the events
+  Actionners are the built-in actions Falco Talon can run
 ---
 
-The `Actionners` define the actions to apply when an event matches a rule, they are named with pattern `category:action`.
+The `Actionners` define the actions to apply when an event matches a rule, and are named with the pattern `category:action`.
 
-The `category` groups `actions` and avoid multiple initializations (eg, multi Kubernetes API client, multi AWS clients, ...).
+The `category` groups the `actions` sharing a client, which avoids initialising it several times (one Kubernetes API client, one AWS session, and so on).
 
 Each `actionner` is configured with `parameters`, a map of values passed to the action. The values can be a string, a list (array) or a map (map[string]string). 
 
@@ -40,7 +40,7 @@ Example:
   parameters:
     aws_lambda_name: my-function
     aws_lambda_alias_or_version: $LATEST
-  contexts:
+  additional_contexts:
     - aws
     - k8snode
 ```

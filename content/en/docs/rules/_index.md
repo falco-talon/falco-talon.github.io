@@ -1,6 +1,6 @@
 ---
 title: Rules
-weight: 4
+weight: 5
 description: >
   The rules define the mapping between the Falco events and the actions to run
 ---
@@ -28,6 +28,8 @@ The syntax for the rules files is:
   actionner: <string,required>
   continue: <bool>
   ignore_errors: <bool>
+  additional_contexts:
+    - <string>
   parameters:
     <string>: <string>
     <string>:
@@ -92,6 +94,7 @@ For the `action` block, the settings are:
 * `actionner`: (*required*) name of the actionner to use
 * `continue`: if `false`, no further action of the rule is run after this one. When it is not set, the default value of the actionner applies, which is documented for each of them in the [list](/docs/actionners/list/)
 * `ignore_errors`: if `true`, an error raised by this action does not stop the sequence
+* `additional_contexts`: (*list*) extra sources of information to inject into the event before the action runs, such as `aws` or `k8snode`. Only the actionners documented with `Use context: true` honour it, see [Contexts](/docs/actionners/contexts/)
 * `parameters`: key:value map of parameters for the action; a value can be a string, a list or a map
 * `output`: defines where to store the artifact that the actionner may have created or downloaded
   * `target`: (*required*) the name of the target used as output
