@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Falco Talon">
   <defs>
-    <linearGradient id="claw" x1="0.1" y1="0" x2="0.6" y2="1">
+    <linearGradient id="talon" x1="0" y1="0" x2="0.7" y2="1">
       <stop offset="0%" stop-color="#bdf3fa"/>
-      <stop offset="40%" stop-color="#00b4c8"/>
+      <stop offset="45%" stop-color="#00b4c8"/>
       <stop offset="100%" stop-color="#00707f"/>
     </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="talonEdge" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#e6fbff"/>
       <stop offset="100%" stop-color="#7fe3ef"/>
     </linearGradient>
@@ -13,26 +13,23 @@
 
   <rect width="64" height="64" rx="12" fill="#07181f"/>
 
-  <!-- A falcon talon cut with hard edges: three tapered blades hooking
-       inwards, in the Falco teal. -->
-  <g fill="url(#claw)">
-    <!-- leg -->
-    <path d="M27 7 L37 7 L39 26 L25 26 Z"/>
-
-    <!-- rear claw, hooking in -->
-    <path d="M25 24 L31 29 L17 36 L12 48 L20 54 L16 44 L21 35 Z"/>
-
-    <!-- middle claw -->
-    <path d="M29 27 L36 27 L36 42 L34 57 L27 46 L29 36 Z"/>
-
-    <!-- front claw, hooking in -->
-    <path d="M39 24 L33 29 L47 36 L52 48 L44 54 L48 44 L43 35 Z"/>
+  <!-- A falcon talon from the side: the tarsus on the left, two toes
+       forward and one back, each a tapered blade ending in a hooked claw.
+       Asymmetric on purpose, so it reads as a foot and not as a grab. -->
+  <g fill="url(#talon)">
+    <!-- tarsus -->
+    <path d="M13 7 L25 7 L27 27 L15 29 Z"/>
+    <!-- upper forward toe -->
+    <path d="M18 26 L28 25 L45 31 L56 28 L46 38 L28 33 Z"/>
+    <!-- lower forward toe -->
+    <path d="M20 30 L30 31 L41 43 L48 57 L37 47 L26 36 Z"/>
+    <!-- rear toe -->
+    <path d="M17 28 L24 32 L13 43 L7 54 L9 41 Z"/>
   </g>
 
-  <!-- hard highlights on the leading edges -->
-  <g fill="url(#edge)" opacity="0.92">
-    <path d="M27 7 L31 7 L32 26 L28 26 Z"/>
-    <path d="M39 24 L33 29 L43 34 L40 29 Z"/>
-    <path d="M29 27 L33 27 L33 41 L30 38 Z"/>
+  <!-- leading edges -->
+  <g fill="url(#talonEdge)" opacity="0.88">
+    <path d="M13 7 L18 7 L19 26 L15 28 Z"/>
+    <path d="M18 26 L28 25 L40 29 L30 30 Z"/>
   </g>
 </svg>
