@@ -206,14 +206,19 @@
 // blocks/section centres the text, but a table is a block element: it keeps
 // its auto width and sticks to the left. Centre the box, and keep the cells
 // left-aligned, which is what makes a table readable.
-.td-box table {
-  // Docsy makes tables `display: block` so they can scroll on narrow screens
-  // (.td-table in td/_table.scss). A block of automatic width fills its
-  // parent, so `margin: auto` centres nothing: size the box to its content
-  // first, then centre it.
-  width: fit-content;
+// Docsy sets `.td-box table:not(.td-initial) { display: block }` so tables can
+// scroll on narrow screens. A block of automatic width fills its parent, so
+// `margin: auto` has nothing to centre. Match that selector, otherwise the
+// rule below loses on specificity, and restore `display: table` from lg up,
+// where there is room for the table to take its natural width.
+.td-box table:not(.td-initial) {
   max-width: 100%;
   margin-inline: auto;
+
+  @include media-breakpoint-up(lg) {
+    display: table;
+    width: auto;
+  }
 
   th,
   td {

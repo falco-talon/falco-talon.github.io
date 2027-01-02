@@ -1,24 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Falco Talon">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0e2733"/>
-      <stop offset="100%" stop-color="#061520"/>
-    </linearGradient>
-    <linearGradient id="stroke" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0%" stop-color="#00aec7"/>
-      <stop offset="100%" stop-color="#9fecf5"/>
-    </linearGradient>
-  </defs>
+  <rect width="64" height="64" rx="14" fill="#0b2028"/>
 
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-
-  <!-- The Falco mark: three swept strokes -->
-  <g stroke="url(#stroke)" stroke-width="5.5" stroke-linecap="round" fill="none">
-    <path d="M14 46 L40 20"/>
-    <path d="M22 52 L50 24"/>
-    <path d="M30 52 L50 32"/>
+  <!-- A falcon talon seen from the side, drawn in the Falco way: monochrome
+       #00b4c8, thick bands with rounded ends, like the Falco mark. Two toes
+       forward, one back, each hooking down into a claw. -->
+  <g fill="none" stroke="#00b4c8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- leg -->
+    <path d="M30 11 L30 28" stroke-width="7"/>
+    <!-- front toe, upper -->
+    <path d="M31 28 C 41 28, 48 31, 51 38 C 52 41, 52 44, 51 47" stroke-width="5.4"/>
+    <!-- front toe, lower -->
+    <path d="M31 30 C 38 35, 43 40, 45 47 C 46 50, 46 52, 45 54" stroke-width="5.4"/>
+    <!-- rear toe -->
+    <path d="M29 29 C 22 31, 17 35, 15 41 C 14 44, 14 47, 15 49" stroke-width="5.4"/>
   </g>
-
-  <!-- The detection Falco Talon responds to -->
-  <circle cx="17" cy="17" r="5" fill="#ff5c39"/>
 </svg>
