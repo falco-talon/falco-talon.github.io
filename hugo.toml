@@ -50,7 +50,7 @@ label = "English"
 weight = 1
 [languages.en.params]
 title = "Falco Talon"
-description = "A tailor-made Response Engine for Falco"
+description = "The no-code response engine for Falco: turn a runtime detection into an action on your Kubernetes cluster, in milliseconds."
 
 [markup]
   [markup.goldmark]
@@ -70,7 +70,7 @@ description = "A tailor-made Response Engine for Falco"
 
 # Comment out if you don't want the "print entire section" link enabled.
 [outputs]
-home = [ "HTML", "print", "RSS", "JSON" ]
+home = [ "HTML", "print", "RSS", "JSON", "LLMS" ]
 section = ["HTML", "print", "RSS"]
 
 [params]
@@ -79,24 +79,6 @@ privacy_policy = "https://policies.google.com/privacy"
 
 # First one is picked as the Twitter card image if not set on page.
 # images = ["images/project-illustration.png"]
-
-# Menu title if your navbar has a versions selector to access old versions of your site.
-# This menu appears only if you have at least one [params.versions] set.
-version_menu = "Releases"
-
-# Flag used in the "version-banner" partial to decide whether to display a
-# banner on every page indicating that this is an archived version of the docs.
-# Set this flag to "true" if you want to display the banner.
-archived_version = false
-
-# The version number for the version of the docs represented in this doc set.
-# Used in the "version-banner" partial to display a version number for the
-# current doc set.
-version = "0.0"
-
-# A link to latest version of the docs. Used in the "version-banner" partial to
-# point people to the main doc site.
-url_latest_version = "https://falco-talon.github.io"
 
 # Repository configuration (URLs for in-page links to opening issues and suggesting changes)
 github_repo = "https://github.com/falco-talon/falco-talon.github.io"

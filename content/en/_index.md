@@ -1,5 +1,6 @@
 ---
 title: Falco Talon
+description: The no-code response engine for Falco. Turn a runtime detection into a real action on your Kubernetes cluster, in milliseconds.
 ---
 
 {{< blocks/cover title="Falco detects. Falco Talon responds." image_anchor="top" height="full" >}}

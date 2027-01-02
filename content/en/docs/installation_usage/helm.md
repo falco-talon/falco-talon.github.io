@@ -1,7 +1,7 @@
 ---
 title: Installation in k8s with Helm
 description: How to install Falco Talon in Kubernetes with Helm
-weight: 2
+weight: 1
 ---
 
 The Helm chart is available in the official [`falcosecurity/charts`](https://github.com/falcosecurity/charts/tree/master/charts/falco-talon) repository. Two config files drive it:

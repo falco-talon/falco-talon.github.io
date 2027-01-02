@@ -6,7 +6,7 @@ weight: 6
 
 Falco Talon can export OpenTelemetry traces. A trace starts when an event is received and carries every action it triggered, which is the quickest way to see why a rule did, or did not, do what you expected.
 
-![images/traces_grafana.png](../images/traces_grafana.png)
+![A Falco Talon trace in Grafana: the received event, then a span per action it triggered](../images/traces_grafana.png)
 
 Enable them in the `config.yaml`, and set the address and the port of your OTEL collector:
 

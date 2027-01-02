@@ -97,11 +97,11 @@ notifiers:
 
 with `format: short`:
 
-![images/slack_short.png](../images/slack_short.png)
+![A short Slack notification: the rule, the action and its status on one line](../images/slack_short.png)
 
 with `format: long`:
 
-![images/slack_long.png](../images/slack_long.png)
+![A long Slack notification: the rule, the action, the actionner, the pod, the namespace and the full Falco output](../images/slack_long.png)
 
 
 ## `loki`
@@ -128,7 +128,7 @@ notifiers:
 
 ### Result
 
-![images/loki_grafana.png](../images/loki_grafana.png)
+![Falco Talon notifications explored in Grafana, queried from Loki](../images/loki_grafana.png)
 
 ## `elasticsearch`
 
@@ -189,11 +189,11 @@ notifiers:
 
 with `format: html`:
 
-![./images/smtp_html.png](../images/smtp_html.png)
+![An HTML email reporting the action, with the fields laid out in a table](../images/smtp_html.png)
 
 with `format: text`:
 
-![images/smtp_text.png](../images/smtp_text.png)
+![The same notification as a plain text email](../images/smtp_text.png)
 
 ## `webhook`
 

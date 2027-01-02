@@ -1,7 +1,7 @@
 ---
 title: Installation from the sources
 description: How to build and run Falco Talon locally from the sources
-weight: 3
+weight: 2
 ---
 
 Building from the sources is what you want to develop on Falco Talon, or to run it outside Kubernetes against a remote cluster. For a normal deployment, use the [Helm chart](/docs/installation_usage/helm/).
