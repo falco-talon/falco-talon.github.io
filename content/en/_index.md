@@ -169,11 +169,13 @@ Each actionner documents the **RBAC rules it needs**, so you grant exactly the p
 
 <div class="col-12 col-lg-10 mx-auto text-center">
 
-<img class="td-brand-mark td-brand-mark--falco mb-4" src="/images/brand/falco-teal-logo.svg" alt="Falco" width="260" height="138">
+<img class="td-brand-mark td-brand-mark--falco mb-3" src="/images/brand/falco-teal-logo.svg" alt="Falco" width="260" height="138">
+
+<p class="td-tagline mb-4">Cloud Native Runtime Security</p>
 
 ## It starts with Falco
 
-[Falco](https://falco.org) is the CNCF graduated project for **cloud native runtime security**. It watches syscalls and the Kubernetes audit log, and fires an event when something looks wrong: a shell in a container, an unexpected outbound connection, a service account created out of nowhere.
+[Falco](https://falco.org) is the CNCF graduated project behind that line. It watches syscalls and the Kubernetes audit log, and fires an event when something looks wrong: a shell in a container, an unexpected outbound connection, a service account created out of nowhere.
 
 Falco answers *what happened*. Falco Talon answers *what now*, with the event, its priority, its tags and its output fields as the material to decide.
 

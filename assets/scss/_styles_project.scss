@@ -20,36 +20,39 @@
 // The SVGs under assets/diagrams are inlined by the `diagram` shortcode so
 // they can read these variables and follow the light/dark mode, instead of
 // baking their colors in.
+// Palette taken from the Falco brand guidelines, adjusted for contrast:
+// teal #00aec7, blue-gray #165c7d, orange #ff5c39, emerald #009b77.
+// https://github.com/falcosecurity/falco/blob/master/brand/README.md
 :root {
   --d-surface: #ffffff;
   --d-surface-alt: #f1f5f9;
-  --d-stroke: #94a3b8;
-  --d-text: #1e293b;
-  --d-text-muted: #64748b;
-  --d-falco: #0f766e;
-  --d-falco-bg: #ccfbf1;
-  --d-talon: #1d4ed8;
-  --d-talon-bg: #dbeafe;
-  --d-threat: #b91c1c;
-  --d-threat-bg: #fee2e2;
-  --d-ok: #15803d;
-  --d-ok-bg: #dcfce7;
+  --d-stroke: #8d9aa5;
+  --d-text: #1b2a33;
+  --d-text-muted: #53565a;
+  --d-falco: #00758a;
+  --d-falco-bg: #d5f1f6;
+  --d-talon: #165c7d;
+  --d-talon-bg: #d8e8f1;
+  --d-threat: #b23a1c;
+  --d-threat-bg: #ffe3da;
+  --d-ok: #00765a;
+  --d-ok-bg: #d4f2e8;
 }
 
 [data-bs-theme='dark'] {
-  --d-surface: #111827;
-  --d-surface-alt: #1f2937;
-  --d-stroke: #64748b;
-  --d-text: #e5e7eb;
-  --d-text-muted: #9ca3af;
-  --d-falco: #5eead4;
-  --d-falco-bg: #134e4a;
-  --d-talon: #93c5fd;
-  --d-talon-bg: #1e3a8a;
-  --d-threat: #fca5a5;
-  --d-threat-bg: #7f1d1d;
-  --d-ok: #86efac;
-  --d-ok-bg: #14532d;
+  --d-surface: #0d1b22;
+  --d-surface-alt: #15262f;
+  --d-stroke: #5d7582;
+  --d-text: #e3ebef;
+  --d-text-muted: #9fb1bb;
+  --d-falco: #41cfe3;
+  --d-falco-bg: #06414c;
+  --d-talon: #7cc0e3;
+  --d-talon-bg: #10384f;
+  --d-threat: #ff9470;
+  --d-threat-bg: #5a2415;
+  --d-ok: #3fcfa6;
+  --d-ok-bg: #064036;
 }
 
 .td-diagram {
@@ -196,4 +199,27 @@
   &--falco {
     height: 4.2rem;
   }
+}
+
+// Tables inside the home page blocks
+//
+// blocks/section centres the text, but a table is a block element: it keeps
+// its auto width and sticks to the left. Centre the box, and keep the cells
+// left-aligned, which is what makes a table readable.
+.td-box table {
+  margin-left: auto;
+  margin-right: auto;
+
+  th,
+  td {
+    text-align: left;
+  }
+}
+
+// Falco's official tagline, shown under its logo
+.td-tagline {
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
 }
