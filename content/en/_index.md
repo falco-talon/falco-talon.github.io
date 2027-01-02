@@ -4,7 +4,7 @@ description: The no-code response engine for Falco. Turn a runtime detection int
 ---
 
 {{< blocks/cover title="Falco detects. Falco Talon responds." image_anchor="top" height="full" >}}
-<p class="lead mt-4">The no-code response engine for Falco: turn a runtime detection into a real action on your cluster, in milliseconds.</p>
+<p class="lead mt-4">The no-code response engine for Falco: turn a runtime detection into a real action on your Kubernetes cluster, in milliseconds.</p>
 
 <a class="btn btn-lg btn-primary me-3 mb-4" href="/docs/getting-started/">
   Get started <i class="fas fa-arrow-alt-circle-right ms-2"></i>
@@ -13,9 +13,13 @@ description: The no-code response engine for Falco. Turn a runtime detection int
   GitHub <i class="fab fa-github ms-2"></i>
 </a>
 
-<p class="td-falco-badge mt-5 mb-0">
+<p class="td-ecosystem mt-5 mb-0">
   <span>Built for</span>
-  <img src="/images/brand/falco-teal-logo.svg" alt="Falco" width="132" height="70">
+  <img class="td-ecosystem__falco" src="/images/brand/falco-teal-logo.svg" alt="Falco" width="132" height="70">
+  <span class="td-ecosystem__sep">·</span>
+  <span>Runs on</span>
+  <img class="td-ecosystem__k8s" src="/images/brand/kubernetes-icon-color.svg" alt="Kubernetes" width="44" height="44">
+  <span>Kubernetes</span>
 </p>
 <p class="small mt-2">An incubating project of the Falco ecosystem</p>
 
@@ -27,7 +31,7 @@ Falco tells you that a shell was just opened inside a production container.
 
 **Then what?**
 
-Falco Talon is what terminates that pod, blocks its outbound traffic, collects its logs for forensics and reports it to Slack. You describe the response in YAML; there is no function to write, deploy or maintain.
+Falco Talon is what terminates that pod, applies a NetworkPolicy to cut its outbound traffic, collects its logs for forensics and reports it to Slack. It speaks to the Kubernetes API directly, from inside the cluster. You describe the response in YAML; there is no function to write, deploy or maintain.
 {{% /blocks/lead %}}
 
 {{% blocks/section color="white" type="row" %}}
@@ -142,7 +146,30 @@ Match on the rule name, the priority, the source, the tags or the output fields,
 
 <div class="col-12 col-lg-10 mx-auto text-center">
 
-<img class="td-falco-mark mb-4" src="/images/brand/falco-teal-logo.svg" alt="Falco" width="260" height="138">
+<img class="td-brand-mark mb-4" src="/images/brand/kubernetes-icon-color.svg" alt="Kubernetes" width="120" height="120">
+
+## It acts on Kubernetes
+
+Falco Talon is a Kubernetes-native response engine. It runs as a Deployment in the cluster it protects, authenticates with a ServiceAccount, and talks to the API server itself, so a response is a Kubernetes operation rather than a call to something outside.
+
+| It works on | To | 
+| --- | --- |
+| Pods | terminate, label, annotate, exec, run a script, collect logs, download a file, capture traffic |
+| Nodes | cordon, drain, label, annotate |
+| Network policies | isolate a pod with Kubernetes, Calico or Cilium |
+| Audit events | delete the resource created by a suspicious `k8s_audit` event |
+
+Each actionner documents the **RBAC rules it needs**, so you grant exactly the permissions the responses you wrote require, and nothing more. Deployment is a Helm chart, on its own or as a Falco sub-chart, and running several replicas is supported: a lease elects the one that acts.
+
+</div>
+
+{{% /blocks/section %}}
+
+{{% blocks/section color="white" %}}
+
+<div class="col-12 col-lg-10 mx-auto text-center">
+
+<img class="td-brand-mark td-brand-mark--falco mb-4" src="/images/brand/falco-teal-logo.svg" alt="Falco" width="260" height="138">
 
 ## It starts with Falco
 
