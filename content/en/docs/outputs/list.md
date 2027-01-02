@@ -5,7 +5,16 @@ description: >
   Available outputs
 ---
 
-The name of the output has to be used as value for the `target` field of the `output` section of the `action`.
+Outputs are named `category:name`. Use that full name as the `target` of the `output` section of an action:
+
+```yaml
+output:
+  target: aws:s3
+  parameters:
+    bucket: my-bucket
+```
+
+Some actionners require an output, others only allow one; the [list of actionners](/docs/actionners/list/) says which.
 
 ## `local:file`
 
@@ -21,7 +30,7 @@ The name of the output has to be used as value for the `target` field of the `ou
 
 ```yaml
 - action: Get logs of the pod
-  actionner: kubernetes:download
+  actionner: kubernetes:log
   parameters:
     tail_lines: 200
   output:
@@ -69,7 +78,7 @@ The name of the output has to be used as value for the `target` field of the `ou
 
 ```yaml
 - action: Get logs of the pod
-  actionner: kubernetes:download
+  actionner: kubernetes:log
   parameters:
     tail_lines: 200
   output:
@@ -104,7 +113,7 @@ storage.objects.update
 
 ```yaml
 - action: Get logs of the pod
-  actionner: kubernetes:download
+  actionner: kubernetes:log
   parameters:
     tail_lines: 200
   output:
@@ -129,7 +138,7 @@ storage.objects.update
 
 ```yaml
 - action: Get logs of the pod
-  actionner: kubernetes:download
+  actionner: kubernetes:log
   parameters:
     tail_lines: 200
   output:
