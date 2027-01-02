@@ -11,7 +11,7 @@ A response engine built for Falco, by the Falco community.
 
 {{% /blocks/cover %}}
 
-{{% blocks/section %}}
+{{% blocks/section color="white" %}}
 
 <div class="col-12 col-lg-9 mx-auto">
 

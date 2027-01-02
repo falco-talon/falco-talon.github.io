@@ -88,6 +88,8 @@ rules:
 
 #### Permissions
 
+The permissions on `nodes` are only needed when the action uses `level: node`.
+
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
@@ -135,6 +137,8 @@ rules:
 * `annotations`: (required) key:value map of annotations to add/modify/delete (empty value means annotation deletion)
 
 #### Permissions
+
+The permissions on `nodes` are only needed when the action uses `level: node`.
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -771,13 +775,13 @@ rules:
 
 ### `kubernetes:sysdig`
 
-* Name: `sydig`
+* Name: `sysdig`
 * Category: `kubernetes`
 * Description: **Capture the syscalls packets in a pod**
 * Continue: `false`
 * Required fields:
-  * `k8s.pod.name`
-  * `k8s.ns.name`
+  * `k8s.ns.name` and `k8s.pod.name` for `syscalls` events
+  * `ka.target.namespace` and `ka.target.pod.name` or `ka.target.name` for `k8s_audit` events
 * Use context: `false`
 * Output: `required`
 * Source: `syscalls`, `k8s_audit`
@@ -786,8 +790,8 @@ rules:
 
 * `buffer_size`: Size of the buffer to record for each event (default: `2048`)
 * `duration`: Duration of the capture in seconds (default: `5`)
-* `image`: Image to use (default: `image/sysdig:latest`)
-* `scope`: Scope of the capture, `node` ou `pod` (default)
+* `image`: Image of the container running the capture (default: `issif/sysdig:latest`)
+* `scope`: Scope of the capture, `node` or `pod` (default: `pod`)
 
 #### Permissions
 
@@ -858,7 +862,7 @@ The category `calico` can be initialized with a `kubeconfig` file when Falco Tal
 
 * `allow_cidr`: list of CIDR to allow anyway (eg: private subnets) (default: `0.0.0.0/0`)
 * `allow_namespaces`: list of namespaces to allow anyway
-* `order`: order of the network policy
+* `order`: order of the network policy, the lower the value the higher the precedence (default: `0`)
 
 #### Permissions
 

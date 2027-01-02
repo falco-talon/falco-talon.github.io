@@ -4,7 +4,7 @@ description: Where to ask questions, report bugs and contribute
 menu: {main: {weight: 40}}
 ---
 
-{{% blocks/section %}}
+{{% blocks/section color="white" %}}
 
 <div class="col-12 col-lg-9 mx-auto">
 

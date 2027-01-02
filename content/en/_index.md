@@ -42,7 +42,7 @@ Collect the logs, then isolate the pod, then terminate it. Actions run in sequen
 
 {{% /blocks/section %}}
 
-{{% blocks/section color="light" %}}
+{{% blocks/section color="white" %}}
 
 <div class="col-12 text-center">
 <h2 class="mb-4">How it works</h2>
@@ -102,7 +102,7 @@ Collect the logs, then isolate the pod, then terminate it. Actions run in sequen
 
 {{% /blocks/section %}}
 
-{{% blocks/section color="light" type="row" %}}
+{{% blocks/section color="white" type="row" %}}
 
 {{% blocks/feature icon="fas fa-hand-fist" title="17 built-in actionners" url="/docs/actionners/list/" %}}
 Terminate, label, annotate, cordon, drain, delete, exec, run a script, capture a tcpdump or a sysdig, collect logs, download a file, apply a Kubernetes, Calico or Cilium network policy, invoke an AWS Lambda or a GCP function.

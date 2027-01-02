@@ -75,7 +75,7 @@ type: Normal
 
 |    Setting    |                                      Default                                      |        Description         |         |
 | ------------- | --------------------------------------------------------------------------------- | -------------------------- | ------- |
-| `webhook_url` | n/a                                                                               | Webhook URL                |         |
+| `webhook_url` | n/a                                                                               | (*required*) Webhook URL                |         |
 | `icon`        | `https://upload.wikimedia.org/wikipedia/commons/2/26/Circaetus_gallicus_claw.jpg` | Avatar for messages        |         |
 | `username`    | `Falco Talon`                                                                     | Username for messages      |         |
 | `footer`      | `http://github.com/falcosecurity/falco-talon`                                     | Footer for messages        |         |
@@ -110,7 +110,7 @@ with `format: long`:
 
 |     Setting      | Default |         Description          |
 | ---------------- | ------- | ---------------------------- |
-| `url`            | n/a     | http://{domain or ip}:{port} |
+| `url`            | n/a     | (*required*) http://{domain or ip}:{port} |
 | `user`           | n/a     | User for Grafana Logs        |
 | `api_key`        | n/a     | API Key for Grafana Logs     |
 | `tenant`         | n/a     | Add the Tenant header        |
@@ -163,11 +163,11 @@ notifiers:
 
 |   Setting   | Default |              Description              |
 | ----------- | ------- | ------------------------------------- |
-| `host_port` | n/a     | Host:Port of SMTP server              |
+| `host_port` | n/a     | (*required*) Host:Port of SMTP server              |
 | `user`      | n/a     | User for SMTP                         |
 | `password`  | n/a     | Password for SMTP                     |
-| `from`      | n/a     | From                                  |
-| `to`        | n/a     | To (comma-separated list of addresses) |
+| `from`      | n/a     | (*required*) From                                  |
+| `to`        | n/a     | (*required*) To (comma-separated list of addresses) |
 | `format`    | `html`  | Format of the email (`text`, `html`)  |
 | `tls`       | `false` | Use TLS connection                    |
 
