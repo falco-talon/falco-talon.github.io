@@ -1,5 +1,11 @@
+{{- /* Search index consumed by the site's own search bundle (static/assets/js).
+  Both regular pages and section pages are indexed: most of the documentation
+  lives in _index.md files, which `.Site.RegularPages` leaves out. */ -}}
 {{- $index := slice -}}
-{{- range where .Site.RegularPages.ByDate.Reverse "Type" "not in" (slice "page" "json") -}}
-    {{- $index = $index | append (dict "title" (.Title | plainify) "url" .Permalink "tags" .Params.tags "category" .Params.category "subcategory" .Params.subcategory "description" (.Description | markdownify | plainify)  "summary" (.Params.Summary | markdownify | plainify) "content" (.Content | markdownify | plainify)) -}}
+{{- $pages := where .Site.Pages "Kind" "in" (slice "page" "section") -}}
+{{- range $pages.ByDate.Reverse -}}
+    {{- if and .Title (ne .Layout "search") -}}
+        {{- $index = $index | append (dict "title" (.Title | plainify) "url" .Permalink "tags" .Params.tags "category" .Params.category "subcategory" .Params.subcategory "description" (.Description | markdownify | plainify)  "summary" (.Params.Summary | markdownify | plainify) "content" (.Content | plainify)) -}}
+    {{- end -}}
 {{- end -}}
 {{- $index | jsonify -}}

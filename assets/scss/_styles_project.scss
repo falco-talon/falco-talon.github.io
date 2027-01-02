@@ -63,6 +63,16 @@
     margin: 0 auto;
   }
 
+  // Below this width the labels would shrink to a few pixels: let the
+  // diagram keep a readable size and scroll horizontally instead.
+  @media (max-width: 36rem) {
+    overflow-x: auto;
+
+    svg {
+      min-width: 30rem;
+    }
+  }
+
   figcaption {
     margin-top: 0.75rem;
     text-align: center;

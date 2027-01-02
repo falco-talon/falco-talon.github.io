@@ -15,7 +15,7 @@ The category `kubernetes` can be initialized with a `kubeconfig` file when Falco
 
 * Name: `terminate`
 * Category: `kubernetes`
-* Description: **Terminate the pod**
+* Description: **Terminate a pod**
 * Continue: `false`
 * Required fields:
   * `k8s.pod.name`
@@ -461,10 +461,10 @@ rules:
 #### Example
 
 ```yaml
-- action: Get logs of the pod
+- action: Download the suspicious file
   actionner: kubernetes:download
   parameters:
-    tail_lines: 200
+    file: /tmp/suspicious-binary
   output:
     target: aws:s3
     parameters:
@@ -476,7 +476,7 @@ rules:
 
 * Name: `tcpdump`
 * Category: `kubernetes`
-* Description: **Capture the network packets for the pod**
+* Description: **Capture the network packets in a pod**
 * Continue: `false`
 * Required fields:
   * `k8s.pod.name`
@@ -543,7 +543,7 @@ rules:
 
 * Name: `delete`
 * Category: `kubernetes`
-* Description: **Delete the resource**
+* Description: **Delete a resource**
 * Continue: `false`
 * Required fields:
   * `ka.target.resource`
@@ -643,23 +643,22 @@ rules:
 ```yaml
 - action: Delete the suspicious resource
   actionner: kubernetes:delete
-  parameters:
-    tail_lines: 200
 ```
 
 {{% alert title="Info" color="info" %}}
-The managed resources are:
-- namespace
-- configmap
-- secret
-- deployment
-- daemonset
-- service
-- serviceaccount  
-- replicaset
-- statefulset
-- role
-- clusterole
+This actionner reads `ka.target.resource`, `ka.target.name` and `ka.target.namespace` from the event, so it only works with `k8s_audit` events. The resources it can delete are:
+
+- namespaces
+- configmaps
+- secrets
+- deployments
+- daemonsets
+- services
+- serviceaccounts
+- replicasets
+- statefulsets
+- roles
+- clusterroles
 {{% /alert %}}
 
 ### `kubernetes:cordon`
@@ -1017,7 +1016,7 @@ rules:
 
 * Name: `lambda`
 * Category: `aws`
-* Description: **Invoke an AWS lambda forwarding the Falco event payload**
+* Description: **Invoke an AWS lambda function forwarding the Falco event payload**
 * Continue: `true`
 * Required AWS access:
   * `sts:getCallerIdentity`
@@ -1075,7 +1074,7 @@ For the available contexts, see [here](/docs/actionners/contexts).
 
 * Name: `function`
 * Category: `gcp`
-* Description: **Invoke an GCP Function forwarding the Falco event payload**
+* Description: **Invoke a GCP function forwarding the Falco event payload**
 * Continue: `true`
 * Required GCP access:
   * `cloudfunctions.functions.call`
